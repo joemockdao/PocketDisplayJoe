@@ -2629,34 +2629,69 @@
     "perm.note": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nach der Freigabe der Bildschirmaufnahme musst du PocketDisplayJoe eventuell neu öffnen."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After granting Screen Recording you may need to reopen PocketDisplayJoe."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tras conceder Grabación de pantalla, quizá debas reabrir PocketDisplayJoe."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Après avoir autorisé l'enregistrement de l'écran, relancez PocketDisplayJoe si nécessaire."
+            "value": "Screen Recording takes effect after you reopen the app."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dopo aver concesso Registrazione schermo potrebbe servire riaprire PocketDisplayJoe."
+            "value": "Registrazione schermo ha effetto dopo aver riaperto l’app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’enregistrement de l’écran prend effet après la réouverture de l’app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La grabación de pantalla se activa al volver a abrir la app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Bildschirmaufnahme wird nach dem erneuten Öffnen der App aktiv."
+          }
+        }
+      }
+    },
+    "perm.reopen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riapri"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rouvrir"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reabrir"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu öffnen"
           }
         }
       }
