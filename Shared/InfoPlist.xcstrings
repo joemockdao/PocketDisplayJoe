@@ -7,31 +7,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "PocketDisplayJoe nutzt dein lokales Netzwerk, um iPhone und Mac per WLAN zu verbinden."
+            "value": "PocketDisplayJoe nutzt dein lokales Netzwerk, um iPhone oder iPad und Mac zu verbinden."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "PocketDisplayJoe uses your local network to connect your iPhone and your Mac over Wi-Fi."
+            "value": "PocketDisplayJoe uses your local network to connect your iPhone or iPad and your Mac."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "PocketDisplayJoe usa tu red local para conectar el iPhone y el Mac por Wi-Fi."
+            "value": "PocketDisplayJoe usa tu red local para conectar el iPhone o iPad y el Mac."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "PocketDisplayJoe utilise votre réseau local pour connecter l'iPhone et le Mac en Wi-Fi."
+            "value": "PocketDisplayJoe utilise votre réseau local pour connecter l'iPhone ou l'iPad et le Mac."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "PocketDisplayJoe usa la rete locale per collegare iPhone e Mac via Wi-Fi."
+            "value": "PocketDisplayJoe usa la rete locale per collegare iPhone o iPad e Mac."
           }
         }
       }

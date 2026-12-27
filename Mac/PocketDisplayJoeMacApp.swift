@@ -12,7 +12,7 @@ struct PocketDisplayJoeMacApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra("app.name", systemImage: model.shown.isStreaming ? "iphone.gen3.radiowaves.left.and.right" : "iphone.gen3") {
+        MenuBarExtra("app.name", systemImage: model.shown.menuBarSymbol) {
             MenuView(model: model)
         }
         .menuBarExtraStyle(.window)

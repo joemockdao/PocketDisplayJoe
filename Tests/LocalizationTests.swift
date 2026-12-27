@@ -27,7 +27,7 @@ import Testing
 
     @Test func keysUsedInCodeExist() throws {
         let keys = Set(try catalog().keys)
-        let pattern = try NSRegularExpression(pattern: #""((?:app|step|phone|gesture|state|detail|perm|mac|action|about)\.[a-z_]+(?:\.[a-z]+)?)""#)
+        let pattern = try NSRegularExpression(pattern: #""((?:app|step|phone|gesture|state|detail|perm|mac|action|about|mode|pointer|screen|remote|key|address)\.[a-z_]+(?:\.[a-z]+)?)""#)
         for folder in ["Shared", "Mac", "Phone"] {
             let files = FileManager.default.enumerator(at: Self.root.appending(path: folder), includingPropertiesForKeys: nil)!
             for case let file as URL in files where file.pathExtension == "swift" {
@@ -58,9 +58,13 @@ import Testing
     @Test func dynamicKeysExist() throws {
         let keys = Set(try catalog().keys)
         let families: [(String, [String])] = [
-            ("step", ["cable", "mac", "phone"]), ("gesture", ["one", "two"]), ("perm", ["screen", "accessibility"]), ("about.feature", ["display", "touch", "private"]),
-            ("state", ["permissions", "device", "app", "connecting", "streaming", "failed", "outdated", "disconnected"]),
+            ("step", ["cable", "mac", "phone", "pair", "tailscale", "enable"]), ("gesture", ["move", "hold", "one", "two", "tap", "pinch"]), ("perm", ["screen", "accessibility"]), ("about.feature", ["display", "remote", "touch", "private"]),
+            ("state", ["permissions", "device", "app", "connecting", "streaming", "failed", "outdated", "disconnected", "controlled"]),
         ]
+        let single = ["mode.extend", "mode.control", "pointer.trackpad", "pointer.direct", "remote.error.unreachable", "remote.error.unauthorized"]
+            + EndReason.allCases.map { "remote.error.\($0)" }
+            + RemoteKeyboard.Modifier.allCases.map { "key.\($0)" } + RemoteKeyboard.Key.bar.map { "key.\($0)" }
+        for key in single { #expect(keys.contains(key), "\(key)") }
         for (prefix, names) in families {
             for name in names { for part in ["title", "detail"] { #expect(keys.contains("\(prefix).\(name).\(part)")) } }
         }

@@ -1,36 +1,28 @@
 import CoreGraphics
-import Foundation
 
-/// Trasforma i tocchi dell'iPhone in eventi mouse/scroll sul display virtuale (richiede Accessibilità).
+/// Punto d'ingresso dell'input remoto: puntatore e tastiera condividono i modificatori (⌘-clic, ⇧-clic…).
+@MainActor
 final class InputInjector {
-    private let bounds: () -> CGRect
-    private var clickCount: Int64 = 0
-    private var lastDown = (time: Date.distantPast, point: CGPoint.zero)
+    private let pointer: PointerInjector
+    private let keyboard: KeyboardInjector?
 
-    init(bounds: @escaping () -> CGRect) { self.bounds = bounds }
+    /// `allowsKeyboard`: solo nel controllo remoto; un secondo schermo può usare soltanto il puntatore.
+    init(allowsKeyboard: Bool, bounds: @escaping () -> CGRect) {
+        pointer = PointerInjector(bounds: bounds)
+        keyboard = allowsKeyboard ? KeyboardInjector() : nil
+    }
 
-    func handle(_ touch: Touch) {
-        let b = bounds()
-        let point = CGPoint(x: b.minX + CGFloat(touch.x) * b.width, y: b.minY + CGFloat(touch.y) * b.height)
-        switch touch.phase {
-        case .began:
-            post(.mouseMoved, at: point)
-            let isRepeat = Date().timeIntervalSince(lastDown.time) < 0.35 && hypot(point.x - lastDown.point.x, point.y - lastDown.point.y) < 12
-            clickCount = isRepeat ? clickCount + 1 : 1
-            lastDown = (Date(), point)
-            post(.leftMouseDown, at: point)
-        case .moved: post(.leftMouseDragged, at: point)
-        case .ended: post(.leftMouseUp, at: point)
-        case .scroll:
-            post(.mouseMoved, at: point)
-            CGEvent(scrollWheelEvent2Source: nil, units: .pixel, wheelCount: 2,
-                    wheel1: Int32(touch.dy), wheel2: Int32(touch.dx), wheel3: 0)?.post(tap: .cghidEventTap)
+    func handle(_ message: Message) {
+        switch message {
+        case .touch(let touch): pointer.handle(touch, flags: keyboard?.flags ?? [])
+        case .key(let key): keyboard?.press(key)
+        case .text(let text): keyboard?.type(text)
+        default: break
         }
     }
 
-    private func post(_ type: CGEventType, at point: CGPoint) {
-        let event = CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: point, mouseButton: .left)
-        event?.setIntegerValueField(.mouseEventClickState, value: clickCount)
-        event?.post(tap: .cghidEventTap)
+    func releaseAll() {
+        pointer.releaseAll()
+        keyboard?.releaseAll()
     }
 }

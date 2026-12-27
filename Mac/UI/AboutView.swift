@@ -6,7 +6,7 @@ struct AboutView: View {
     /// Il contenuto scorre oltre questa altezza (nel pannello); `nil` = nessun limite (anteprime).
     var maxHeight: CGFloat? = 560
 
-    private static let features = [("display.2", "display"), ("hand.tap", "touch"), ("lock.shield", "private")]
+    private static let features = [("display.2", "display"), ("cursorarrow.rays", "remote"), ("hand.tap", "touch"), ("lock.shield", "private")]
 
     var body: some View {
         VStack(spacing: 12) {

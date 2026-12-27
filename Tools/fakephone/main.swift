@@ -30,13 +30,13 @@ let link: Link = await withCheckedContinuation { cont in
 }
 try await link.start()
 print("Mac connesso; hello \(w)x\(h)")
-link.send(.hello(Hello(width: w, height: h, supportsHEVC: true, id: UUID(), name: "fakephone")))
+link.send(.hello(Hello(width: w, height: h, supportsHEVC: true, id: UUID(uuidString: "FA4E0000-0000-4000-8000-000000000002")!, name: "fakephone")))
 
 Task {
     while let m = try? await link.receive() {
         switch m {
         case .config(let c): stats.withLock { $0.config = c }
-        case .frame(let d, let key, _): stats.withLock { $0.frames.append((now(), d.count, key)) }
+        case .frame(let d, let key, let time): link.send(.ack(time)); stats.withLock { $0.frames.append((now(), d.count, key)) }
         default: break
         }
     }

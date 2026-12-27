@@ -8,13 +8,19 @@ extension LinkState {
         switch self {
         case .permissions: "lock.shield"
         case .device: "cable.connector"
-        case .app: "iphone.gen3"
+        case .app: "ipad.and.iphone"
         case .connecting: "arrow.triangle.2.circlepath"
-        case .streaming: "checkmark.circle.fill"
+        case .streaming(let info): info.purpose == .control ? "cursorarrow.rays" : "checkmark.circle.fill"
         case .failed: "exclamationmark.triangle.fill"
         case .outdated: "arrow.down.app"
-        case .disconnected: "iphone.slash"
+        case .disconnected: "eject.fill"
         }
+    }
+
+    /// Icona nella barra dei menu: il controllo remoto si distingue a colpo d'occhio.
+    var menuBarSymbol: String {
+        guard case .streaming(let info) = self else { return "ipad.and.iphone" }
+        return info.purpose == .control ? "cursorarrow.rays" : "rectangle.on.rectangle.fill"
     }
 
     var tint: Color {

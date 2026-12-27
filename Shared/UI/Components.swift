@@ -41,10 +41,11 @@ struct HowItWorks: View {
 struct PulseDot: View {
     var color = Theme.accent
     @State private var on = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Circle().fill(color).frame(width: 9, height: 9)
             .overlay(Circle().stroke(color.opacity(0.6)).scaleEffect(on ? 2.4 : 1).opacity(on ? 0 : 1))
-            .onAppear { withAnimation(.easeOut(duration: 1.4).repeatForever(autoreverses: false)) { on = true } }
+            .onAppear { if !reduceMotion { withAnimation(.easeOut(duration: 1.4).repeatForever(autoreverses: false)) { on = true } } }
     }
 }

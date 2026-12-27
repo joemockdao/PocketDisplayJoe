@@ -40,6 +40,7 @@ struct MenuView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).card()
             }
+            RemoteCard(isEnabled: $model.remoteEnabled, isPaired: !model.paired.isEmpty)
             if !model.paired.isEmpty { PairedList(phones: model.paired, forget: model.forget) }
             footer
         }

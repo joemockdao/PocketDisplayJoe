@@ -179,34 +179,34 @@
     "about.feature.display.detail": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ziehe Fenster per USB oder WLAN aufs iPhone. Scharf, flüssig, geringe Latenz."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag windows onto your iPhone, over USB or Wi-Fi. Sharp, smooth, low latency."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrastra ventanas al iPhone, por USB o Wi-Fi. Nítido, fluido y con baja latencia."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faites glisser des fenêtres sur l'iPhone, en USB ou Wi-Fi. Net, fluide, faible latence."
+            "value": "Drag windows onto your iPhone or iPad, over USB or Wi-Fi. Sharp, smooth, low latency."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trascina le finestre sull'iPhone, via USB o Wi-Fi. Nitido, fluido, bassa latenza."
+            "value": "Trascina le finestre su iPhone o iPad, via USB o Wi-Fi. Nitido, fluido, bassa latenza."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites glisser des fenêtres vers votre iPhone ou iPad, en USB ou Wi-Fi. Net, fluide, faible latence."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra ventanas a tu iPhone o iPad, por USB o Wi-Fi. Nítido, fluido, baja latencia."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziehe Fenster auf iPhone oder iPad, per USB oder WLAN. Scharf, flüssig, geringe Latenz."
           }
         }
       }
@@ -249,34 +249,34 @@
     "about.feature.private.detail": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WLAN ist verschlüsselt und funktioniert nur mit gekoppelten Geräten. Keine Konten, keine Cloud, kein Tracking."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi is encrypted and works only with paired devices. No accounts, no cloud, no tracking."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El Wi-Fi está cifrado y solo funciona con dispositivos emparejados. Sin cuentas, nube ni seguimiento."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le Wi-Fi est chiffré et ne fonctionne qu'avec les appareils associés. Ni compte, ni cloud, ni suivi."
+            "value": "Wireless links are encrypted and work only with paired devices. No accounts, no cloud, no tracking."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il Wi-Fi è cifrato e funziona solo con i dispositivi abbinati. Niente account, cloud o tracciamento."
+            "value": "I collegamenti senza cavo sono cifrati e funzionano solo con i dispositivi abbinati. Niente account, cloud o tracciamento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les connexions sans fil sont chiffrées et réservées aux appareils jumelés. Ni compte, ni cloud, ni suivi."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las conexiones sin cable están cifradas y solo funcionan con dispositivos enlazados. Sin cuentas, nube ni rastreo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabellose Verbindungen sind verschlüsselt und funktionieren nur mit gekoppelten Geräten. Kein Account, keine Cloud, kein Tracking."
           }
         }
       }
@@ -316,37 +316,107 @@
         }
       }
     },
-    "about.feature.touch.detail": {
+    "about.feature.remote.detail": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein Finger klickt und zieht, zwei Finger scrollen."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One finger clicks and drags, two fingers scroll."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un dedo hace clic y arrastra, dos dedos desplazan."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un doigt clique et glisse, deux doigts font défiler."
+            "value": "Use this Mac from your iPhone or iPad, anywhere with Tailscale."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un dito clicca e trascina, due dita scorrono."
+            "value": "Usa questo Mac da iPhone o iPad, ovunque con Tailscale."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez ce Mac depuis votre iPhone ou iPad, partout avec Tailscale."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa este Mac desde tu iPhone o iPad, en cualquier lugar con Tailscale."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutze diesen Mac von iPhone oder iPad aus, überall mit Tailscale."
+          }
+        }
+      }
+    },
+    "about.feature.remote.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote control"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controllo remoto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrôle à distance"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control remoto"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fernsteuerung"
+          }
+        }
+      }
+    },
+    "about.feature.touch.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One finger clicks and drags, two fingers scroll, a two-finger tap right-clicks."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dito clicca e trascina, due dita scorrono, un tocco con due dita fa clic destro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un doigt clique et fait glisser, deux doigts font défiler, un toucher à deux doigts fait un clic droit."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dedo hace clic y arrastra, dos dedos desplazan y un toque con dos dedos hace clic derecho."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Finger klickt und zieht, zwei Finger scrollen, Tippen mit zwei Fingern ist ein Rechtsklick."
           }
         }
       }
@@ -564,34 +634,34 @@
     "about.tagline": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nutze dein iPhone als zweiten Bildschirm für deinen Mac."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use your iPhone as a second display for your Mac."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usa tu iPhone como segunda pantalla para tu Mac."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utilisez votre iPhone comme second écran pour votre Mac."
+            "value": "Your iPhone or iPad as a second display, or as a remote control for your Mac."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usa il tuo iPhone come secondo schermo per il Mac."
+            "value": "Il tuo iPhone o iPad come secondo schermo, o per controllare il Mac a distanza."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre iPhone ou iPad comme second écran, ou pour contrôler votre Mac à distance."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu iPhone o iPad como segunda pantalla, o para controlar el Mac a distancia."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein iPhone oder iPad als zweiter Bildschirm oder zur Fernsteuerung deines Mac."
           }
         }
       }
@@ -666,37 +736,352 @@
         }
       }
     },
-    "action.disconnect": {
+    "action.cancel": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone trennen"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disconnect iPhone"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desconectar iPhone"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Déconnecter l'iPhone"
+            "value": "Cancel"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scollega iPhone"
+            "value": "Annulla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        }
+      }
+    },
+    "action.collapse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide bar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi la barra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer la barre"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar la barra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leiste ausblenden"
+          }
+        }
+      }
+    },
+    "action.connect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinden"
+          }
+        }
+      }
+    },
+    "action.disconnect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scollega"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déconnecter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconectar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trennen"
+          }
+        }
+      }
+    },
+    "action.disconnect_mac": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect from the Mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scollega dal Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se déconnecter du Mac"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconectar del Mac"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vom Mac trennen"
+          }
+        }
+      }
+    },
+    "action.edit_address": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit address"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifica indirizzo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier l'adresse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar dirección"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse bearbeiten"
+          }
+        }
+      }
+    },
+    "action.expand": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show bar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra la barra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher la barre"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar la barra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leiste einblenden"
+          }
+        }
+      }
+    },
+    "action.forget": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget this Mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimentica questo Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oublier ce Mac"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olvidar este Mac"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Mac vergessen"
+          }
+        }
+      }
+    },
+    "action.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More options"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altre opzioni"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus d'options"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más opciones"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Optionen"
+          }
+        }
+      }
+    },
+    "action.options": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opzioni"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opciones"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optionen"
           }
         }
       }
@@ -732,6 +1117,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ricollega"
+          }
+        }
+      }
+    },
+    "action.save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern"
+          }
+        }
+      }
+    },
+    "action.zoom_out": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the whole screen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra tutto lo schermo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher tout l'écran"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar toda la pantalla"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamten Bildschirm zeigen"
+          }
+        }
+      }
+    },
+    "address.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale IP or name. Leave empty to use the address received from the Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP o nome Tailscale. Lascia vuoto per usare l'indirizzo ricevuto dal Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP ou nom Tailscale. Laissez vide pour utiliser l'adresse reçue du Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP o nombre de Tailscale. Déjalo vacío para usar la dirección recibida del Mac."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale-IP oder -Name. Leer lassen, um die vom Mac erhaltene Adresse zu verwenden."
+          }
+        }
+      }
+    },
+    "address.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac address"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indirizzo del Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse du Mac"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección del Mac"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse des Mac"
           }
         }
       }
@@ -774,34 +1299,34 @@
     "app.tagline": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verwende dein iPhone als zweiten Bildschirm für deinen Mac."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use your iPhone as a second display for your Mac."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usa tu iPhone como segunda pantalla para tu Mac."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utilisez votre iPhone comme second écran pour votre Mac."
+            "value": "Your iPhone or iPad as a second display, or as a remote control for your Mac."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usa il tuo iPhone come secondo schermo per il Mac."
+            "value": "Il tuo iPhone o iPad come secondo schermo, o per controllare il Mac a distanza."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre iPhone ou iPad comme second écran, ou pour contrôler votre Mac à distance."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu iPhone o iPad como segunda pantalla, o para controlar el Mac a distancia."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein iPhone oder iPad als zweiter Bildschirm oder zur Fernsteuerung deines Mac."
           }
         }
       }
@@ -946,6 +1471,146 @@
         }
       }
     },
+    "gesture.hold.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Then drag"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poi trascina"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puis glisser"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luego arrastrar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dann ziehen"
+          }
+        }
+      }
+    },
+    "gesture.hold.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni premuto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenir"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantener"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halten"
+          }
+        }
+      }
+    },
+    "gesture.move.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move, tap to click"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muovi, tocca per clic"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacer, toucher : clic"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover, tocar: clic"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewegen, Tippen: Klick"
+          }
+        }
+      }
+    },
+    "gesture.move.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One finger"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dito"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un doigt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dedo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Finger"
+          }
+        }
+      }
+    },
     "gesture.one.detail": {
       "extractionState": "manual",
       "localizations": {
@@ -1016,6 +1681,146 @@
         }
       }
     },
+    "gesture.pinch.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        }
+      }
+    },
+    "gesture.pinch.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pizzica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pincer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pellizcar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf-/Zuziehen"
+          }
+        }
+      }
+    },
+    "gesture.tap.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right click"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clic destro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clic droit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clic derecho"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechtsklick"
+          }
+        }
+      }
+    },
+    "gesture.tap.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two-finger tap"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocco con due dita"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toucher à deux doigts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque con dos dedos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen mit zwei Fingern"
+          }
+        }
+      }
+    },
     "gesture.two.detail": {
       "extractionState": "manual",
       "localizations": {
@@ -1082,6 +1887,391 @@
           "stringUnit": {
             "state": "translated",
             "value": "Due dita"
+          }
+        }
+      }
+    },
+    "key.command": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Command"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comando"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commande"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comando"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Befehlstaste"
+          }
+        }
+      }
+    },
+    "key.control": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrôle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control"
+          }
+        }
+      }
+    },
+    "key.down": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down arrow"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freccia giù"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flèche bas"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flecha abajo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfeil runter"
+          }
+        }
+      }
+    },
+    "key.escape": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escape"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esc"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échap"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escape"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escape"
+          }
+        }
+      }
+    },
+    "key.keyboard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyboard"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tastiera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clavier"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teclado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tastatur"
+          }
+        }
+      }
+    },
+    "key.left": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left arrow"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freccia sinistra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flèche gauche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flecha izquierda"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfeil links"
+          }
+        }
+      }
+    },
+    "key.option": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Option"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opzione"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Option"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opción"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wahltaste"
+          }
+        }
+      }
+    },
+    "key.right": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right arrow"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freccia destra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flèche droite"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flecha derecha"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfeil rechts"
+          }
+        }
+      }
+    },
+    "key.shift": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shift"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maiuscole"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Majuscule"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mayúsculas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umschalttaste"
+          }
+        }
+      }
+    },
+    "key.tab": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tab"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabulatore"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabulation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabulador"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabulator"
+          }
+        }
+      }
+    },
+    "key.up": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up arrow"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freccia su"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flèche haut"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flecha arriba"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfeil hoch"
           }
         }
       }
@@ -1194,34 +2384,34 @@
     "mac.paired.title": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gekoppelte iPhones"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paired iPhones"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone emparejados"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone associés"
+            "value": "Paired devices"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone abbinati"
+            "value": "Dispositivi abbinati"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareils jumelés"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivos enlazados"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekoppelte Geräte"
           }
         }
       }
@@ -1261,37 +2451,107 @@
         }
       }
     },
-    "perm.accessibility.detail": {
+    "mode.control": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lässt Berührungen den Zeiger bewegen."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lets touches move the pointer."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permite que los toques muevan el puntero."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permet aux touchers de déplacer le pointeur."
+            "value": "Remote control"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permette ai tocchi di muovere il puntatore."
+            "value": "Controllo remoto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrôle à distance"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control remoto"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fernsteuerung"
+          }
+        }
+      }
+    },
+    "mode.extend": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second display"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secondo schermo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second écran"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segunda pantalla"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweiter Bildschirm"
+          }
+        }
+      }
+    },
+    "perm.accessibility.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lets touches and keys control the Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permette a tocchi e tasti di comandare il Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permet aux touchers et aux touches de commander le Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que los toques y las teclas controlen el Mac."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damit Berührungen und Tasten den Mac steuern können."
           }
         }
       }
@@ -1369,34 +2629,69 @@
     "perm.note": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nach der Freigabe der Bildschirmaufnahme musst du PocketDisplayJoe eventuell neu öffnen."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After granting Screen Recording you may need to reopen PocketDisplayJoe."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tras conceder Grabación de pantalla, quizá debas reabrir PocketDisplayJoe."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Après avoir autorisé l'enregistrement de l'écran, relancez PocketDisplayJoe si nécessaire."
+            "value": "Screen Recording takes effect after you reopen the app."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dopo aver concesso Registrazione schermo potrebbe servire riaprire PocketDisplayJoe."
+            "value": "Registrazione schermo ha effetto dopo aver riaperto l’app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’enregistrement de l’écran prend effet après la réouverture de l’app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La grabación de pantalla se activa al volver a abrir la app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Bildschirmaufnahme wird nach dem erneuten Öffnen der App aktiv."
+          }
+        }
+      }
+    },
+    "perm.reopen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riapri"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rouvrir"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reabrir"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu öffnen"
           }
         }
       }
@@ -1404,34 +2699,34 @@
     "perm.screen.detail": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nimmt den virtuellen Bildschirm auf."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Captures the virtual display."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Captura la pantalla virtual."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capture l'écran virtuel."
+            "value": "Captures the screen to send."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cattura lo schermo virtuale."
+            "value": "Cattura lo schermo da trasmettere."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture l'écran à transmettre."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captura la pantalla que se transmite."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimmt den zu übertragenden Bildschirm auf."
           }
         }
       }
@@ -1467,41 +2762,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Registrazione schermo"
-          }
-        }
-      }
-    },
-    "phone.forget": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gekoppelte Macs entfernen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Forget paired Macs"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Olvidar los Mac emparejados"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oublier les Mac associés"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dimentica i Mac abbinati"
           }
         }
       }
@@ -1579,34 +2839,734 @@
     "phone.wifi.ready": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WLAN aktiv: Dein gekoppelter Mac findet dieses iPhone im selben Netzwerk."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi is on: your paired Mac can find this iPhone on the same network."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wi-Fi activado: tu Mac emparejado encuentra este iPhone en la misma red."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wi-Fi activé : votre Mac associé trouve cet iPhone sur le même réseau."
+            "value": "Wi-Fi is on: your paired Mac can find this device on the same network."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi attivo: il Mac abbinato trova questo iPhone sulla stessa rete."
+            "value": "Wi-Fi attivo: il Mac abbinato trova questo dispositivo sulla stessa rete."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi activé : le Mac jumelé trouve cet appareil sur le même réseau."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi activado: el Mac enlazado encuentra este dispositivo en la misma red."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WLAN ist aktiv: Der gekoppelte Mac findet dieses Gerät im selben Netzwerk."
+          }
+        }
+      }
+    },
+    "pointer.direct": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct touch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocco diretto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toucher direct"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque directo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkte Berührung"
+          }
+        }
+      }
+    },
+    "pointer.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pointer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntatore"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pointeur"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntero"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeiger"
+          }
+        }
+      }
+    },
+    "pointer.trackpad": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trackpad mode"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modalità trackpad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode trackpad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo trackpad"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trackpad-Modus"
+          }
+        }
+      }
+    },
+    "remote.connecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione in corso…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectando…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung wird hergestellt…"
+          }
+        }
+      }
+    },
+    "remote.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lets paired devices see and use this Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permette ai dispositivi abbinati di vedere e usare questo Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permet aux appareils jumelés de voir et d'utiliser ce Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que los dispositivos enlazados vean y usen este Mac."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekoppelte Geräte können diesen Mac sehen und bedienen."
+          }
+        }
+      }
+    },
+    "remote.error.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Mac could not share its screen. Try again."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Mac non è riuscito a condividere lo schermo. Riprova."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Mac n'a pas pu partager son écran. Réessayez."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Mac no ha podido compartir la pantalla. Inténtalo de nuevo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Mac konnte seinen Bildschirm nicht freigeben. Versuche es erneut."
+          }
+        }
+      }
+    },
+    "remote.error.permissions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Mac is missing a permission. Open PocketDisplayJoe on the Mac to grant it."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al Mac manca un permesso. Apri PocketDisplayJoe sul Mac per concederlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il manque une autorisation sur le Mac. Ouvrez PocketDisplayJoe sur le Mac pour l'accorder."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta un permiso en el Mac. Abre PocketDisplayJoe en el Mac para concederlo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Mac fehlt eine Berechtigung. Öffne PocketDisplayJoe auf dem Mac, um sie zu erteilen."
+          }
+        }
+      }
+    },
+    "remote.error.replaced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another device is now controlling this Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un altro dispositivo sta controllando questo Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un autre appareil contrôle maintenant ce Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro dispositivo está controlando este Mac."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein anderes Gerät steuert jetzt diesen Mac."
+          }
+        }
+      }
+    },
+    "remote.error.stopped": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session ended from the Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessione chiusa dal Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session fermée depuis le Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión cerrada desde el Mac."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sitzung wurde am Mac beendet."
+          }
+        }
+      }
+    },
+    "remote.error.unauthorized": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Mac no longer recognizes this device. Pair it again with the cable."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo Mac non riconosce più il dispositivo. Abbinalo di nuovo con il cavo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce Mac ne reconnaît plus cet appareil. Jumelez-le à nouveau avec le câble."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este Mac ya no reconoce el dispositivo. Vuelve a enlazarlo con el cable."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Mac erkennt das Gerät nicht mehr. Kopple es erneut per Kabel."
+          }
+        }
+      }
+    },
+    "remote.error.unreachable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac not reachable. Check that it is awake, that remote control is on, and that Tailscale is connected on both devices."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac non raggiungibile. Controlla che sia acceso, che il controllo remoto sia attivo e che Tailscale sia connesso su entrambi i dispositivi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac injoignable. Vérifiez qu'il est allumé, que le contrôle à distance est activé et que Tailscale est connecté sur les deux appareils."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede acceder al Mac. Comprueba que esté encendido, que el control remoto esté activado y que Tailscale esté conectado en ambos dispositivos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac nicht erreichbar. Prüfe, ob er eingeschaltet ist, die Fernsteuerung aktiv ist und Tailscale auf beiden Geräten verbunden ist."
+          }
+        }
+      }
+    },
+    "remote.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Away from home, keep Tailscale on for both devices."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuori casa, tieni Tailscale attivo su entrambi i dispositivi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hors de chez vous, gardez Tailscale activé sur les deux appareils."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuera de casa, mantén Tailscale activado en ambos dispositivos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass Tailscale unterwegs auf beiden Geräten eingeschaltet."
+          }
+        }
+      }
+    },
+    "remote.local_only": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale is off: this Mac can be reached only on the local network."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale non è attivo: il Mac è raggiungibile solo sulla rete locale."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale est désactivé : ce Mac n'est accessible que sur le réseau local."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale está desactivado: solo se puede acceder a este Mac desde la red local."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale ist aus: Dieser Mac ist nur im lokalen Netzwerk erreichbar."
+          }
+        }
+      }
+    },
+    "remote.screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac screen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermo del Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran du Mac"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantalla del Mac"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac-Bildschirm"
+          }
+        }
+      }
+    },
+    "remote.tailscale": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale address"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indirizzo Tailscale"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse Tailscale"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección de Tailscale"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale-Adresse"
+          }
+        }
+      }
+    },
+    "remote.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote control"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controllo remoto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrôle à distance"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control remoto"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fernsteuerung"
+          }
+        }
+      }
+    },
+    "remote.unpaired": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect an iPhone or iPad with the cable once to pair it."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega una volta un iPhone o iPad con il cavo per abbinarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez une fois un iPhone ou un iPad avec le câble pour le jumeler."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta una vez un iPhone o iPad con el cable para enlazarlo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde ein iPhone oder iPad einmal per Kabel, um es zu koppeln."
+          }
+        }
+      }
+    },
+    "screen.adapted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill this device"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riempi questo dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplir cet appareil"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llenar este dispositivo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Gerät ausfüllen"
+          }
+        }
+      }
+    },
+    "screen.original": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as the Mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come sul Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comme sur le Mac"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como en el Mac"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie auf dem Mac"
+          }
+        }
+      }
+    },
+    "screen.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantalla"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirm"
           }
         }
       }
@@ -1614,34 +3574,34 @@
     "state.app.detail": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone erkannt. Entsperre es und öffne die App."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone detected. Unlock it and open the app."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone detectado. Desbloquéalo y abre la app."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone détecté. Déverrouillez-le et ouvrez l'app."
+            "value": "Device detected. Unlock it and choose Second display."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone rilevato. Sbloccalo e apri l'app."
+            "value": "Dispositivo rilevato. Sbloccalo e scegli Secondo schermo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareil détecté. Déverrouillez-le et choisissez Second écran."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivo detectado. Desbloquéalo y elige Segunda pantalla."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerät erkannt. Entsperre es und wähle „Zweiter Bildschirm“."
           }
         }
       }
@@ -1649,34 +3609,34 @@
     "state.app.title": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PocketDisplayJoe auf dem iPhone öffnen"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open PocketDisplayJoe on your iPhone"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre PocketDisplayJoe en tu iPhone"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrez PocketDisplayJoe sur votre iPhone"
+            "value": "Open PocketDisplayJoe on your iPhone or iPad"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri PocketDisplayJoe sull'iPhone"
+            "value": "Apri PocketDisplayJoe su iPhone o iPad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez PocketDisplayJoe sur votre iPhone ou iPad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre PocketDisplayJoe en tu iPhone o iPad"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne PocketDisplayJoe auf iPhone oder iPad"
           }
         }
       }
@@ -1684,34 +3644,34 @@
     "state.connecting.detail": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Virtueller Bildschirm wird eingerichtet."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setting up the virtual display."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preparando la pantalla virtual."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Préparation de l'écran virtuel."
+            "value": "Preparing the screen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preparo lo schermo virtuale."
+            "value": "Preparo lo schermo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préparation de l'écran."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando la pantalla."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirm wird vorbereitet."
           }
         }
       }
@@ -1747,6 +3707,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connessione in corso…"
+          }
+        }
+      }
+    },
+    "state.controlled.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A paired device sees the screen and uses mouse and keyboard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dispositivo abbinato vede lo schermo e usa mouse e tastiera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un appareil jumelé voit l'écran et utilise la souris et le clavier."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dispositivo enlazado ve la pantalla y usa el ratón y el teclado."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein gekoppeltes Gerät sieht den Bildschirm und nutzt Maus und Tastatur."
+          }
+        }
+      }
+    },
+    "state.controlled.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Mac is being controlled"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo Mac è sotto controllo remoto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce Mac est contrôlé à distance"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este Mac se está controlando a distancia"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Mac wird ferngesteuert"
           }
         }
       }
@@ -1789,34 +3819,34 @@
     "state.device.title": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Warte auf ein iPhone"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting for an iPhone"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esperando un iPhone"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En attente d'un iPhone"
+            "value": "Waiting for an iPhone or iPad"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "In attesa di un iPhone"
+            "value": "In attesa di un iPhone o iPad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente d'un iPhone ou iPad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando un iPhone o iPad"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten auf ein iPhone oder iPad"
           }
         }
       }
@@ -1859,34 +3889,34 @@
     "state.disconnected.title": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone getrennt"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone disconnected"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone desconectado"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone déconnecté"
+            "value": "Device disconnected"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone scollegato"
+            "value": "Dispositivo scollegato"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareil déconnecté"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivo desconectado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerät getrennt"
           }
         }
       }
@@ -1894,34 +3924,34 @@
     "state.failed.detail": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schließe das Kabel erneut an und öffne die App auf dem iPhone."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reconnect the cable and reopen the app on your iPhone."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vuelve a conectar el cable y abre la app en el iPhone."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rebranchez le câble et rouvrez l'app sur l'iPhone."
+            "value": "Reconnect the cable and reopen the app on your device."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ricollega il cavo e riapri l'app sull'iPhone."
+            "value": "Ricollega il cavo e riapri l'app sul dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rebranchez le câble et rouvrez l'app sur l'appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a conectar el cable y abre de nuevo la app en el dispositivo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließe das Kabel erneut an und öffne die App auf dem Gerät neu."
           }
         }
       }
@@ -1964,34 +3994,34 @@
     "state.outdated.detail": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auf dem iPhone läuft eine ältere PocketDisplayJoe-Version. Installiere die neueste."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The iPhone runs an older version of PocketDisplayJoe. Install the latest one."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El iPhone tiene una versión anterior de PocketDisplayJoe. Instala la última."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'iPhone a une ancienne version de PocketDisplayJoe. Installez la dernière."
+            "value": "The device runs a different version of PocketDisplayJoe. Install the latest one on both."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sull'iPhone c'è una versione più vecchia di PocketDisplayJoe. Installa l'ultima."
+            "value": "Sul dispositivo c'è una versione diversa di PocketDisplayJoe. Installa l'ultima su entrambi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'appareil utilise une autre version de PocketDisplayJoe. Installez la dernière sur les deux."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dispositivo tiene otra versión de PocketDisplayJoe. Instala la última en ambos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Gerät läuft eine andere Version von PocketDisplayJoe. Installiere auf beiden die neueste."
           }
         }
       }
@@ -1999,34 +4029,34 @@
     "state.outdated.title": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App auf dem iPhone aktualisieren"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Update the iPhone app"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actualiza la app del iPhone"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mettez à jour l'app sur l'iPhone"
+            "value": "Update the app on your device"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aggiorna l'app sull'iPhone"
+            "value": "Aggiorna l'app sul dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettez à jour l'app sur l'appareil"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiza la app en el dispositivo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisiere die App auf dem Gerät"
           }
         }
       }
@@ -2139,34 +4169,34 @@
     "state.streaming.title": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein iPhone ist ein Bildschirm"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your iPhone is a display"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu iPhone es una pantalla"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre iPhone est un écran"
+            "value": "Your device is a display"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'iPhone è il tuo schermo"
+            "value": "Il dispositivo è il tuo schermo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre appareil est un écran"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu dispositivo es una pantalla"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Gerät ist ein Bildschirm"
           }
         }
       }
@@ -2174,34 +4204,34 @@
     "step.cable.detail": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verwende ein Datenkabel und lass das iPhone entsperrt. Nur einmal nötig – danach funktioniert auch WLAN."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use a data cable and keep your iPhone unlocked. Needed once; afterwards Wi-Fi works too."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usa un cable de datos y mantén el iPhone desbloqueado. Solo la primera vez: después también funciona el Wi-Fi."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utilisez un câble de données et gardez l'iPhone déverrouillé. Une seule fois : ensuite le Wi-Fi fonctionne aussi."
+            "value": "Use a data cable and keep the device unlocked. Needed once; afterwards Wi-Fi works too."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usa un cavo dati e tieni l'iPhone sbloccato. Serve una volta sola: poi funziona anche il Wi-Fi."
+            "value": "Usa un cavo dati e tieni il dispositivo sbloccato. Serve una volta sola: poi funziona anche il Wi-Fi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez un câble de données et gardez l'appareil déverrouillé. Nécessaire une seule fois : ensuite, le Wi-Fi fonctionne aussi."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa un cable de datos y mantén el dispositivo desbloqueado. Solo hace falta una vez; después también funciona el Wi-Fi."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende ein Datenkabel und lass das Gerät entsperrt. Nur einmal nötig, danach geht es auch per WLAN."
           }
         }
       }
@@ -2237,6 +4267,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collega il cavo USB"
+          }
+        }
+      }
+    },
+    "step.enable.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on the switch in the PocketDisplayJoe panel on the Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accendi l'interruttore nel pannello di PocketDisplayJoe sul Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez l'interrupteur dans le panneau PocketDisplayJoe sur le Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa el interruptor en el panel de PocketDisplayJoe del Mac."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviere den Schalter im PocketDisplayJoe-Fenster auf dem Mac."
+          }
+        }
+      }
+    },
+    "step.enable.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow remote control"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti il controllo remoto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez le contrôle à distance"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite el control remoto"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fernsteuerung erlauben"
           }
         }
       }
@@ -2311,6 +4411,76 @@
         }
       }
     },
+    "step.pair.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect this device to the Mac while PocketDisplayJoe is open on both."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega questo dispositivo al Mac con PocketDisplayJoe aperto su entrambi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez cet appareil au Mac avec PocketDisplayJoe ouvert sur les deux."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta este dispositivo al Mac con PocketDisplayJoe abierto en ambos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde dieses Gerät mit dem Mac, während PocketDisplayJoe auf beiden geöffnet ist."
+          }
+        }
+      }
+    },
+    "step.pair.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair with the cable, once"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbina con il cavo, una volta sola"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumelez avec le câble, une seule fois"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enlaza con el cable, una sola vez"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal per Kabel koppeln"
+          }
+        }
+      }
+    },
     "step.phone.detail": {
       "extractionState": "manual",
       "localizations": {
@@ -2349,34 +4519,104 @@
     "step.phone.title": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PocketDisplayJoe auf dem iPhone öffnen"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open PocketDisplayJoe on your iPhone"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre PocketDisplayJoe en tu iPhone"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrez PocketDisplayJoe sur votre iPhone"
+            "value": "Open PocketDisplayJoe on your iPhone or iPad"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri PocketDisplayJoe sull'iPhone"
+            "value": "Apri PocketDisplayJoe su iPhone o iPad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez PocketDisplayJoe sur votre iPhone ou iPad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre PocketDisplayJoe en tu iPhone o iPad"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne PocketDisplayJoe auf iPhone oder iPad"
+          }
+        }
+      }
+    },
+    "step.tailscale.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On both devices, with the same account, to connect from anywhere."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su entrambi i dispositivi, con lo stesso account, per collegarti da ovunque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur les deux appareils, avec le même compte, pour vous connecter de partout."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ambos dispositivos, con la misma cuenta, para conectarte desde cualquier lugar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf beiden Geräten, mit demselben Account, um dich von überall zu verbinden."
+          }
+        }
+      }
+    },
+    "step.tailscale.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on Tailscale"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva Tailscale"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez Tailscale"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa Tailscale"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale einschalten"
           }
         }
       }

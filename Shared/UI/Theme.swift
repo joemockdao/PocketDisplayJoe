@@ -6,6 +6,7 @@ enum Theme {
     static let success = Color(red: 0.20, green: 0.84, blue: 0.55)
     static let warning = Color(red: 1.00, green: 0.72, blue: 0.20)
     static let danger = Color(red: 1.00, green: 0.38, blue: 0.40)
+    static let bar = Color(red: 0.07, green: 0.08, blue: 0.14)
 
     static let backdrop = LinearGradient(
         colors: [Color(red: 0.05, green: 0.07, blue: 0.17), Color(red: 0.13, green: 0.10, blue: 0.31)],

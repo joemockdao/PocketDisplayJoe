@@ -43,11 +43,18 @@ final class VideoEncoder {
                                                                     : kVTProfileLevel_H264_High_AutoLevel,
             kVTCompressionPropertyKey_AverageBitRate: bitrate,
             kVTCompressionPropertyKey_ExpectedFrameRate: fps,
+            kVTCompressionPropertyKey_ColorPrimaries: kCMFormatDescriptionColorPrimaries_ITU_R_709_2,
+            kVTCompressionPropertyKey_TransferFunction: kCMFormatDescriptionTransferFunction_sRGB,
+            kVTCompressionPropertyKey_YCbCrMatrix: kCMFormatDescriptionYCbCrMatrix_ITU_R_709_2,
             kVTCompressionPropertyKey_MaxKeyFrameIntervalDuration: 5,
             kVTCompressionPropertyKey_PrioritizeEncodingSpeedOverQuality: true,
         ] as CFDictionary)
         let prepared = VTCompressionSessionPrepareToEncodeFrames(session)
         guard prepared == noErr else { throw Failure.create(prepared) }   // es. HEVC non supportato da questo Mac
+    }
+
+    func setBitrate(_ bitrate: Int) {
+        VTSessionSetProperty(session, key: kVTCompressionPropertyKey_AverageBitRate, value: bitrate as CFNumber)
     }
 
     deinit { VTCompressionSessionInvalidate(session) }

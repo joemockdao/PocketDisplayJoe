@@ -2,9 +2,9 @@ import SwiftUI
 
 @main
 struct PocketDisplayJoePhoneApp: App {
-    @State private var receiver = Receiver()
+    @State private var model = ClientModel()
 
     var body: some Scene {
-        WindowGroup { RootView(receiver: receiver) }
+        WindowGroup { RootView(model: model) }
     }
 }

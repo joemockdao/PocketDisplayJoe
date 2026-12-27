@@ -20,7 +20,13 @@ struct PermissionsCard: View {
                     }
                 }
             }
-            Text("perm.note").font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if missing.contains(.screen) {
+                HStack {
+                    Text("perm.note").font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 8)
+                    Button("perm.reopen", action: Relaunch.now).controlSize(.small)
+                }
+            }
         }
         .card()
     }

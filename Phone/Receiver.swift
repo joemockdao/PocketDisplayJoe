@@ -1,8 +1,7 @@
 import Network
 import Observation
-import UIKit
 
-/// Riceve lo stream e lo passa al `VideoSink`. Due porte d'ingresso, una connessione alla volta:
+/// Attende i Mac abbinati e passa il collegamento allo `StreamPlayer`. Due porte d'ingresso, una connessione alla volta:
 /// - **cavo**: porta `Wire.port` solo su loopback (il Mac arriva via usbmuxd), senza cifratura;
 /// - **Wi-Fi**: porta qualsiasi, annunciata con Bonjour e protetta da TLS con le chiavi dei Mac abbinati
 ///   (attiva solo dopo il primo abbinamento via cavo).
@@ -10,60 +9,55 @@ import UIKit
 @Observable
 @MainActor
 final class Receiver {
-    private(set) var isStreaming = false
-    private(set) var config: StreamConfig?
-    private(set) var pairedCount = PhoneKeys.all.count
     private(set) var wirelessActive = false
 
-    let sink = VideoSink()
+    private let player: StreamPlayer
+    private let macs: MacStore
+    private var purpose: Purpose?      // `nil` = fermo
     private var cableListener: NWListener?
     private var wifiListener: NWListener?
     private var link: Link?
     private var linkViaCable = false
-    private var viewPixels = CGSize.zero
 
-    init() {
-        sink.onNeedKeyframe = { [weak self] in Task { @MainActor in self?.send(.keyframeRequest) } }
-    }
+    init(player: StreamPlayer, macs: MacStore) { self.player = player; self.macs = macs }
 
-    func start() {
+    /// `.extend`: secondo schermo, via cavo e Wi-Fi. `.pair`: attende solo il cavo per ricevere la chiave.
+    func start(for purpose: Purpose) {
+        guard purpose != self.purpose else { return }
+        stop()
+        self.purpose = purpose
         startCableListener()
         refreshWireless()
     }
 
-    /// Dimentica tutti i Mac abbinati: il Wi-Fi si spegne finché non si collega di nuovo il cavo.
-    func forgetMacs() {
-        PhoneKeys.removeAll()
-        refreshWireless()
-    }
-
-    func send(_ message: Message) { link?.send(message) }
-
-    func viewSizeChanged(_ pixels: CGSize) {
-        viewPixels = pixels
-        if link != nil { sendHello() }
+    func stop() {
+        purpose = nil
+        cableListener?.cancel(); cableListener = nil
+        wifiListener?.cancel(); wifiListener = nil
+        wirelessActive = false
+        link?.cancel(); link = nil
     }
 
     // MARK: Listener
 
     private func startCableListener() {
-        guard cableListener == nil else { return }
+        guard purpose != nil, cableListener == nil else { return }
         let params = Link.tcp()
+        params.allowLocalEndpointReuse = true
         params.requiredInterfaceType = .loopback
         cableListener = makeListener(params, port: Wire.port, onLink: { [weak self] in self?.accept($0, viaCable: true) },
                                      onFailure: { [weak self] in self?.cableListener = nil; self?.startCableListener() })
     }
 
     /// (Ri)crea il listener Wi-Fi con le chiavi correnti; senza chiavi non annuncia nulla sulla rete.
-    private func refreshWireless() {
+    func refreshWireless() {
         wifiListener?.cancel()
         wifiListener = nil
-        let keys = PhoneKeys.all
-        pairedCount = keys.count
-        guard !keys.isEmpty else { wirelessActive = false; return }
+        let keys = macs.all.map(\.key)
+        guard purpose == .extend, !keys.isEmpty else { wirelessActive = false; return }
         wifiListener = makeListener(Link.secure(keys: keys), port: nil,
                                     service: NWListener.Service(type: "_pocketdisplay._tcp",
-                                                                txtRecord: NWTXTRecord(["id": Identity.phoneID.uuidString])),
+                                                                txtRecord: NWTXTRecord(["id": Identity.deviceID.uuidString])),
                                     onLink: { [weak self] in self?.accept($0, viaCable: false) },
                                     onFailure: { [weak self] in self?.refreshWireless() })
         wirelessActive = wifiListener != nil
@@ -84,39 +78,28 @@ final class Receiver {
 
     // MARK: Sessione
 
-    private func sendHello() {
-        guard viewPixels.width > 0 else { return }
-        send(.hello(Hello(width: Int(viewPixels.width), height: Int(viewPixels.height),
-                          supportsHEVC: true,   // ogni iPhone con A10+ decodifica HEVC in hardware
-                          id: Identity.phoneID, name: UIDevice.current.name)))
-    }
-
     private func accept(_ new: Link, viaCable: Bool) {
-        if !viaCable, link != nil, linkViaCable { new.cancel(); return }   // il cavo ha la precedenza
+        guard let purpose, viaCable || link == nil || !linkViaCable else { return new.cancel() }   // il cavo ha la precedenza
         link?.cancel()
         link = new
         linkViaCable = viaCable
         Task {
             do {
                 try await new.start()
-                sendHello()
-                while true { handle(try await new.receive()) }
+                try await player.play(new, for: purpose, playout: viaCable ? 0 : VideoSink.networkPlayout) { [weak self] mac in
+                    guard viaCable else { return }   // la chiave si accetta solo dal cavo, mai dalla rete
+                    self?.paired(with: mac)
+                }
             } catch {}
-            if link === new { link = nil; isStreaming = false }
+            new.cancel()
+            if link === new { link = nil }
         }
     }
 
-    private func handle(_ message: Message) {
-        switch message {
-        case .config(let config):
-            sink.configure(config, playout: linkViaCable ? 0 : VideoSink.wifiPlayout)
-            self.config = config
-            isStreaming = true
-        case .parameterSets(let sets): sink.setParameterSets(sets)
-        case .frame(let data, let keyframe, let time): sink.enqueue(data, keyframe: keyframe, time: time)
-        case .pair(let key) where linkViaCable:   // la chiave si accetta solo dal cavo, mai dalla rete
-            if !PhoneKeys.all.contains(key) { PhoneKeys.add(key); refreshWireless() }
-        default: break
-        }
+    private func paired(with mac: PairedMac) {
+        let isNew = !macs.all.contains { $0.key == mac.key }
+        macs.save(mac)
+        if isNew { refreshWireless() }
+        if purpose == .pair { link?.cancel() }
     }
 }
