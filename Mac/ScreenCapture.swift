@@ -22,6 +22,8 @@ final class ScreenCapture: NSObject, SCStreamOutput, SCStreamDelegate {
         config.pixelFormat = kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
         config.minimumFrameInterval = CMTime(value: 1, timescale: CMTimeScale(fps))
         config.queueDepth = 3
+        config.colorSpaceName = CGColorSpace.sRGB   // stesso spazio dichiarato dall'encoder: colori e contrasto fedeli
+        config.colorMatrix = CGDisplayStream.yCbCrMatrix_ITU_R_709_2
         config.showsCursor = showsCursor
 
         let stream = SCStream(filter: SCContentFilter(display: display, excludingWindows: []),

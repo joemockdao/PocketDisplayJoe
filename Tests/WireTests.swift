@@ -14,7 +14,7 @@ import Testing
         #expect(roundTrip(m) == m)
     }
     @Test(arguments: [Purpose.extend, .control, .pair]) func helloPurpose(_ purpose: Purpose) {
-        let m = Message.hello(Hello(width: 1, height: 2, supportsHEVC: false, id: UUID(), name: "", purpose: purpose))
+        let m = Message.hello(Hello(width: 1, height: 2, supportsHEVC: false, id: UUID(), name: "", purpose: purpose, adaptsDisplay: true))
         #expect(roundTrip(m) == m)
     }
     @Test func pair() {

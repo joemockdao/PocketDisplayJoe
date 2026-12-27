@@ -16,7 +16,8 @@ final class StreamPlayer {
     @ObservationIgnored let sink = VideoSink()
     @ObservationIgnored private var link: Link?
     @ObservationIgnored private var purpose = Purpose.extend
-    @ObservationIgnored private var viewPixels = CGSize.zero
+    @ObservationIgnored private var adaptsDisplay = false
+    @ObservationIgnored private var screenPixels = CGSize.zero
     @ObservationIgnored private var needsHello = false
 
     init() {
@@ -25,18 +26,20 @@ final class StreamPlayer {
 
     func send(_ message: Message) { link?.send(message) }
 
-    func viewSizeChanged(_ pixels: CGSize) {
-        viewPixels = pixels
+    /// Pixel dell'intero schermo utilizzabile, a prescindere da barra e tastiera.
+    func screenSizeChanged(_ pixels: CGSize) {
+        screenPixels = pixels
         sendHelloIfNeeded()
     }
 
     /// Riproduce finché il collegamento regge, poi lancia. Un nuovo stream sostituisce quello in corso.
-    func play(_ new: Link, for purpose: Purpose, playout: Double, onPair: (PairedMac) -> Void = { _ in },
+    func play(_ new: Link, for purpose: Purpose, adaptsDisplay: Bool = false, playout: Double, onPair: (PairedMac) -> Void = { _ in },
               onCursor: (Cursor) -> Void = { _ in }) async throws {
         link?.cancel()
         link = new
         config = nil
         self.purpose = purpose
+        self.adaptsDisplay = adaptsDisplay
         needsHello = true
         defer { if link === new { link = nil; config = nil } }
         sendHelloIfNeeded()
@@ -59,10 +62,10 @@ final class StreamPlayer {
 
     /// Il Mac ha bisogno delle dimensioni dello schermo: se la vista non è ancora pronta si aspetta.
     private func sendHelloIfNeeded() {
-        guard needsHello, viewPixels.width > 0 else { return }
+        guard needsHello, screenPixels.width > 0 else { return }
         needsHello = false
-        send(.hello(Hello(width: Int(viewPixels.width), height: Int(viewPixels.height),
+        send(.hello(Hello(width: Int(screenPixels.width), height: Int(screenPixels.height),
                           supportsHEVC: true,   // ogni dispositivo con A10+ decodifica HEVC in hardware
-                          id: Identity.deviceID, name: UIDevice.current.name, purpose: purpose)))
+                          id: Identity.deviceID, name: UIDevice.current.name, purpose: purpose, adaptsDisplay: adaptsDisplay)))
     }
 }

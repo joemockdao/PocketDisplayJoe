@@ -12,12 +12,15 @@ protocol DisplaySource: AnyObject {
     /// Vero se il display è cambiato (risoluzione, monitor principale): la sessione va riaperta.
     var isStale: Bool { get }
     func prepare() async
+    /// Fine sessione: annulla le modifiche alla disposizione degli schermi.
+    func restore()
 }
 
 extension DisplaySource {
     var bounds: CGRect { CGDisplayBounds(id) }
     var isStale: Bool { false }
     func prepare() async {}
+    func restore() {}
 }
 
 struct PixelSize: Equatable {

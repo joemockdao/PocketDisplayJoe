@@ -14,6 +14,7 @@ final class RemoteHost {
     private var keys: [PairingKey] = []
     private var listener: NWListener?
     private var session: Link?
+    private var running: Task<Void, Never>?
 
     /// (Ri)avvia l'ascolto con queste chiavi; senza chiavi si spegne.
     func listen(keys: [PairingKey]) {
@@ -66,21 +67,28 @@ final class RemoteHost {
             guard Permission.missing.isEmpty else { return link.finish(with: .end(.permissions)) }
             session?.finish(with: .end(.replaced))
             session = link
-            onState?(.connecting)
-            do {
-                let transport: Transport = Tailscale.contains(link.remoteEndpoint) ? .tailscale : .lan
-                try await StreamSession(link: link, transport: transport).run { event in
-                    Task { @MainActor in
-                        guard self.session === link, case .streaming(let info) = event else { return }
-                        self.onState?(.streaming(info))
-                    }
-                }
-            } catch {
-                Self.log.error("sessione terminata: \(String(describing: error), privacy: .public)")
-                // Rete caduta: il dispositivo si ricollega da solo. Qualsiasi altro errore si ripeterebbe: va comunicato.
-                if error is NWError || error is Link.Failure { link.cancel() } else { link.finish(with: .end(.failed)) }
-            }
-            if session === link { session = nil; onState?(nil) }
+            let previous = running
+            let current = Task { await previous?.value; await serve(link) }   // la vecchia sessione deve prima ripristinare gli schermi
+            running = current
         }
+    }
+
+    private func serve(_ link: Link) async {
+        guard session === link else { return link.cancel() }   // sostituita mentre era in attesa
+        onState?(.connecting)
+        do {
+            let transport: Transport = Tailscale.contains(link.remoteEndpoint) ? .tailscale : .lan
+            try await StreamSession(link: link, transport: transport).run { event in
+                Task { @MainActor in
+                    guard self.session === link, case .streaming(let info) = event else { return }
+                    self.onState?(.streaming(info))
+                }
+            }
+        } catch {
+            Self.log.error("sessione terminata: \(String(describing: error), privacy: .public)")
+            // Rete caduta: il dispositivo si ricollega da solo. Qualsiasi altro errore si ripeterebbe: va comunicato.
+            if error is NWError || error is Link.Failure { link.cancel() } else { link.finish(with: .end(.failed)) }
+        }
+        if session === link { session = nil; onState?(nil) }
     }
 }

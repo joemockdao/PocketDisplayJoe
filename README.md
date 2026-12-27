@@ -87,7 +87,14 @@ Paired iPhones are listed in the Mac panel (**Forget** removes one); the iPhone 
 3. On the device choose **Remote control** and connect the cable once: it receives the key and the Mac's addresses (Tailscale IP and `.local` name).
 4. From then on, no cable: tap **Connect**. If the address changes, edit it from the **⋯** menu.
 
-**Pointer.** The first button after the close button switches between two modes:
+**Screen.** In the options menu (second button of the bar):
+
+- **Fill this device** (default on iPad): while you are connected the Mac uses a Retina desktop with the exact size of your device, so there are no black bands and text is sharp. The Mac's own monitors mirror it, and go back to normal when you disconnect.
+- **Same as the Mac** (default on iPhone): you see the Mac's screen as it is.
+
+Collapse the bar with the arrow to give the Mac the whole screen.
+
+**Pointer.** The options menu also switches between two modes:
 
 - **Trackpad** (default on iPhone): slide a finger to move the pointer, tap to click, hold and slide to drag. Slow movements are precise, fast ones cross the screen.
 - **Direct touch** (default on iPad): click and drag right where you touch.

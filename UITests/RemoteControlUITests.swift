@@ -12,6 +12,7 @@ final class RemoteControlUITests: XCTestCase {
         mac = FakeMac()
         app = XCUIApplication()
         app.launchArguments = name.contains("Trackpad") ? ["-pointerMode", "trackpad"] : ["-pointerMode", "direct"]
+        app.launchArguments += ["-adaptsDisplay", "NO"]
         app.launchArguments += ["-AppleLanguages", "(it)", "-AppleLocale", "it_IT",
                                "-mode", "control"]   // in "Secondo schermo" il pallino pulsa sempre e XCTest attenderebbe la quiete
         app.launch()
@@ -44,7 +45,9 @@ final class RemoteControlUITests: XCTestCase {
         try await pair()
         try mac.listen()
         row.tap()
-        XCTAssertTrue(app.buttons["bar-disconnect"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["bar-toggle"].waitForExistence(timeout: 10))
+        if !app.buttons["bar-disconnect"].exists { app.buttons["bar-toggle"].tap() }   // su iPad parte ridotta
+        XCTAssertTrue(app.buttons["bar-disconnect"].waitForExistence(timeout: 3))
         guard case .hello(let hello)? = mac.messages.first else { return XCTFail("hello mancante") }
         XCTAssertEqual(hello.purpose, .control)
         try await Task.sleep(for: .seconds(1))
@@ -135,10 +138,37 @@ final class RemoteControlUITests: XCTestCase {
         app.buttons["bar-zoom"].tap()
         XCTAssertTrue(app.buttons["bar-zoom"].waitForNonExistence(timeout: 3))
 
-        app.buttons["bar-pointer"].tap()
+        app.buttons["bar-options"].tap()
+        capture("opzioni")
+        app.buttons["Tocco diretto"].tap()
         mac.clear()
         corner.tap()
         try await expect("tocco diretto dopo il cambio") { m in self.touches(m).first.map { $0.x < 0.3 } ?? false }
+    }
+
+    /// Barra ridotta = video su tutto lo schermo; "Riempi questo dispositivo" ricollega chiedendo uno schermo su misura.
+    func testFullScreenAndAdaptedDisplay() async throws {
+        try await pair()
+        try mac.listen()
+        row.tap()
+        let toggle = app.buttons["bar-toggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
+        if app.buttons["bar-disconnect"].exists { toggle.tap() }
+        XCTAssertTrue(app.buttons["bar-disconnect"].waitForNonExistence(timeout: 3))
+        try await Task.sleep(for: .seconds(6))   // il suggerimento dei gesti scompare
+        capture("schermo-intero")
+        XCTAssertEqual(macScreen.frame.height, app.frame.height, accuracy: 1)
+
+        toggle.tap()
+        XCTAssertTrue(app.buttons["bar-disconnect"].waitForExistence(timeout: 3))
+        XCTAssertLessThan(macScreen.frame.height, app.frame.height)
+        mac.clear()
+        app.buttons["bar-options"].tap()
+        app.buttons["Riempi questo dispositivo"].tap()
+        try await expect("schermo su misura") { $0.contains { if case .hello(let h) = $0 { h.adaptsDisplay && h.height > 0 } else { false } } }
+        try await Task.sleep(for: .seconds(2))
+        capture("su-misura")
+        XCTAssertEqual(mac.messages.filter { if case .hello = $0 { true } else { false } }.count, 1, "un solo ricollegamento")
     }
 
     func testKeys() async throws {

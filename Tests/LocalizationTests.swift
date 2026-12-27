@@ -27,7 +27,7 @@ import Testing
 
     @Test func keysUsedInCodeExist() throws {
         let keys = Set(try catalog().keys)
-        let pattern = try NSRegularExpression(pattern: #""((?:app|step|phone|gesture|state|detail|perm|mac|action|about|mode|pointer|remote|key|address)\.[a-z_]+(?:\.[a-z]+)?)""#)
+        let pattern = try NSRegularExpression(pattern: #""((?:app|step|phone|gesture|state|detail|perm|mac|action|about|mode|pointer|screen|remote|key|address)\.[a-z_]+(?:\.[a-z]+)?)""#)
         for folder in ["Shared", "Mac", "Phone"] {
             let files = FileManager.default.enumerator(at: Self.root.appending(path: folder), includingPropertiesForKeys: nil)!
             for case let file as URL in files where file.pathExtension == "swift" {

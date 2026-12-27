@@ -23,12 +23,29 @@ final class RemoteClient {
     /// Ultimo Mac scelto: `state` si riferisce a lui.
     private(set) var mac: PairedMac?
 
+    /// Il Mac adotta le misure di questo schermo (niente bande nere, testo Retina) invece di mostrare il proprio.
+    var adaptsDisplay: Bool {
+        didSet { UserDefaults.standard.set(adaptsDisplay, forKey: "adaptsDisplay"); reconnect() }
+    }
+
     private static let retries = 5
     private let player: StreamPlayer
     private let pointer: PointerController
     private var task: Task<Void, Never>?
 
-    init(player: StreamPlayer, pointer: PointerController) { self.player = player; self.pointer = pointer }
+    init(player: StreamPlayer, pointer: PointerController, adaptsByDefault: Bool) {
+        self.player = player
+        self.pointer = pointer
+        adaptsDisplay = UserDefaults.standard.object(forKey: "adaptsDisplay") == nil ? adaptsByDefault : UserDefaults.standard.bool(forKey: "adaptsDisplay")
+    }
+
+    /// Il dispositivo è stato ruotato: lo schermo su misura va rifatto.
+    func screenRotated() { if adaptsDisplay { reconnect() } }
+
+    private func reconnect() {
+        guard state == .connected, let mac else { return }
+        connect(to: mac)
+    }
 
     func connect(to mac: PairedMac) {
         task?.cancel()
@@ -55,7 +72,7 @@ final class RemoteClient {
                 attemptsLeft = Self.retries
                 try await withTaskCancellationHandler {
                     defer { link.cancel() }
-                    try await player.play(link, for: .control, playout: VideoSink.networkPlayout, onCursor: pointer.update)
+                    try await player.play(link, for: .control, adaptsDisplay: adaptsDisplay, playout: VideoSink.networkPlayout, onCursor: pointer.update)
                 } onCancel: { link.cancel() }
             } catch let ended as StreamPlayer.Ended {
                 failure = .ended(ended.reason)

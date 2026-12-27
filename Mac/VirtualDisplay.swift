@@ -4,6 +4,8 @@ import Foundation
 /// Monitor virtuale macOS grande quanto lo schermo dell'iPhone.
 /// Il display esiste finché questo oggetto è vivo.
 final class VirtualDisplay: DisplaySource {
+    static let vendor: UInt32 = 0x5343
+
     let id: CGDirectDisplayID
     let streamSize: PixelSize
     private let display: CGVirtualDisplay
@@ -22,7 +24,7 @@ final class VirtualDisplay: DisplaySource {
         let descriptor = CGVirtualDisplayDescriptor()
         descriptor.setDispatchQueue(.main)
         descriptor.name = name
-        descriptor.vendorID = 0x5343
+        descriptor.vendorID = Self.vendor
         descriptor.productID = 0x4C4B
         descriptor.serialNum = serial   // distinto per iPhone: due telefoni = due display
         descriptor.maxPixelsWide = 8192

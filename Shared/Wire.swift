@@ -29,6 +29,8 @@ struct Hello: Equatable {
     var id: UUID
     var name: String
     var purpose = Purpose.extend
+    /// Controllo remoto: il Mac adotta le misure di questo schermo invece di mostrare il proprio.
+    var adaptsDisplay = false
 }
 
 /// Mac → dispositivo: formato dello stream che sta per partire.
@@ -101,7 +103,7 @@ extension Message {
             body.put(UInt16(h.width)); body.put(UInt16(h.height)); body.put(UInt8(h.supportsHEVC ? 1 : 0))
             let name = Data(h.name.utf8.prefix(60))
             body.put(h.id.data); body.put(UInt8(name.count)); body.put(name)
-            body.put(h.purpose.rawValue)
+            body.put(h.purpose.rawValue); body.put(UInt8(h.adaptsDisplay ? 1 : 0))
         case .config(let c):
             kind = .config
             body.put(c.codec.rawValue); body.put(UInt16(c.width)); body.put(UInt16(c.height)); body.put(UInt8(c.fps))
@@ -154,7 +156,8 @@ extension Message {
                   let id = r.bytes(16), let n = r.get(UInt8.self), let name = r.bytes(Int(n)),
                   let purpose = r.get(UInt8.self).flatMap(Purpose.init(rawValue:)) else { return nil }
             self = .hello(Hello(width: Int(w), height: Int(h), supportsHEVC: hevc != 0,
-                                id: UUID(data: id), name: String(decoding: name, as: UTF8.self), purpose: purpose))
+                                id: UUID(data: id), name: String(decoding: name, as: UTF8.self), purpose: purpose,
+                                adaptsDisplay: r.get(UInt8.self) == 1))   // assente nelle versioni precedenti
         case .config:
             guard let c = r.get(UInt8.self).flatMap(Codec.init(rawValue:)),
                   let w = r.get(UInt16.self), let h = r.get(UInt16.self), let fps = r.get(UInt8.self) else { return nil }

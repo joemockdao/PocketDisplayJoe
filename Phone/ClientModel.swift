@@ -35,8 +35,9 @@ final class ClientModel {
         self.player = player
         self.macs = macs
         receiver = Receiver(player: player, macs: macs)
-        pointer = PointerController(defaultMode: UIDevice.current.userInterfaceIdiom == .pad ? .direct : .trackpad) { player.send($0) }
-        remote = RemoteClient(player: player, pointer: pointer)
+        let isPad = UIDevice.current.userInterfaceIdiom == .pad
+        pointer = PointerController(defaultMode: isPad ? .direct : .trackpad) { player.send($0) }
+        remote = RemoteClient(player: player, pointer: pointer, adaptsByDefault: isPad)
         keyboard = RemoteKeyboard { player.send($0) }
     }
 

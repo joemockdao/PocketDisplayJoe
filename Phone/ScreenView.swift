@@ -4,7 +4,7 @@ import UIKit
 /// Superficie video + input. Un dito va all'interprete della modalità scelta; due dita = scorrimento, zoom o clic destro.
 /// Funzionano anche mouse, trackpad e tastiera collegati al dispositivo.
 final class ScreenView: UIView {
-    var onResize: ((CGSize) -> Void)?
+    var onScreenSize: ((CGSize) -> Void)?
     /// Presente solo nel controllo remoto.
     var keyboard: RemoteKeyboard?
 
@@ -59,7 +59,9 @@ final class ScreenView: UIView {
         pointer.layout(bounds: bounds.size, video: videoSize, fillsWidth: showsKeyboard)
         refresh()
         let scale = window?.screen.nativeScale ?? UIScreen.main.nativeScale
-        onResize?(CGSize(width: bounds.width * scale, height: bounds.height * scale))
+        guard let window else { return }
+        let width = window.bounds.width - window.safeAreaInsets.left - window.safeAreaInsets.right   // esclude solo notch/Dynamic Island
+        onScreenSize?(CGSize(width: width * scale, height: window.bounds.height * scale))
     }
 
     /// Allinea la vista allo stato: inquadratura, puntatore e tastiera.
@@ -224,7 +226,7 @@ struct ScreenViewRepresentable: UIViewRepresentable {
 
     func makeUIView(context: Context) -> ScreenView {
         let view = ScreenView(videoLayer: player.sink.layer, pointer: pointer)
-        view.onResize = { player.viewSizeChanged($0) }
+        view.onScreenSize = { player.screenSizeChanged($0) }
         if UserDefaults.standard.bool(forKey: "showStats") { view.showStats(from: player.sink) }
         return view
     }

@@ -31,6 +31,9 @@ final class StreamSession: @unchecked Sendable {   // stato mutabile protetto da
     private var lastFrame: (pixels: CVPixelBuffer, pts: CMTime)?
     private var needsKeyframe = true
     private var retryScheduled = false
+    private var refinement: DispatchWorkItem?
+    private static let refinements = 24
+    private static let refinementInterval = 0.08
 
     init(link: Link, transport: Transport) { self.link = link; self.transport = transport }
 
@@ -47,10 +50,10 @@ final class StreamSession: @unchecked Sendable {   // stato mutabile protetto da
 
         let wake = hello.purpose == .control ? WakeLock(reason: "PocketDisplayJoe") : nil
         let display = try await makeDisplay(for: hello)   // vive (e con lui il display virtuale) fino a fine sessione
-        defer { withExtendedLifetime((wake, display)) {} }
+        defer { display.restore(); withExtendedLifetime(wake) {} }
         let size = display.streamSize
         let codec = try startEncoder(preferHEVC: hello.supportsHEVC, size: size, cautious: hello.purpose == .control)
-        defer { queue.sync { encoder = nil } }
+        defer { queue.sync { encoder = nil; refinement?.cancel() } }
 
         let capture = ScreenCapture(queue: queue)
         capture.onFrame = { [weak self] pixels, pts in self?.handle(pixels, pts) }
@@ -81,10 +84,14 @@ final class StreamSession: @unchecked Sendable {   // stato mutabile protetto da
 
     private func makeDisplay(for hello: Hello) async throws -> DisplaySource {
         let screen = PixelSize(width: hello.width, height: hello.height).even
-        guard hello.purpose == .extend else { return MainDisplay(fitting: screen) }
-        guard let display = await MainActor.run(body: { VirtualDisplay(name: hello.name, serial: hello.id.serial, size: screen) })
-        else { throw Failure.displayCreation }
-        return display
+        if hello.purpose == .control, !hello.adaptsDisplay { return MainDisplay(fitting: screen) }
+        let virtual = await MainActor.run { VirtualDisplay(name: hello.name, serial: hello.id.serial, size: screen) }
+        switch hello.purpose {
+        case .control: return virtual.map(AdaptedDisplay.init) ?? MainDisplay(fitting: screen)
+        default:
+            guard let virtual else { throw Failure.displayCreation }
+            return virtual
+        }
     }
 
     private func receiveInput(for display: DisplaySource, allowsKeyboard: Bool) async throws {
@@ -152,6 +159,23 @@ final class StreamSession: @unchecked Sendable {   // stato mutabile protetto da
     private func handle(_ pixels: CVPixelBuffer, _ pts: CMTime) {
         lastFrame = (pixels, pts)
         encodeLast()
+        refine(times: Self.refinements)
+    }
+
+    /// Schermo fermo = nessun nuovo frame: resterebbe a video l'ultimo, compresso in fretta durante il movimento.
+    /// Ricodificandolo qualche volta l'immagine torna nitida in 1-2 secondi, poi non si invia più nulla.
+    private func refine(times: Int) {
+        refinement?.cancel()
+        guard times > 0 else { return }
+        let work = DispatchWorkItem { [weak self] in
+            guard let self, let last = self.lastFrame else { return }
+            // Il timestamp segue il tempo reale: se restasse fermo l'encoder non avrebbe nuovi bit da spendere.
+            self.lastFrame = (last.pixels, last.pts + CMTime(seconds: Self.refinementInterval, preferredTimescale: 1000))
+            self.encodeLast()
+            self.refine(times: times - 1)
+        }
+        refinement = work
+        queue.asyncAfter(deadline: .now() + Self.refinementInterval, execute: work)
     }
 
     /// Se la rete è intasata il frame viene scartato *prima* della codifica (i riferimenti P restano

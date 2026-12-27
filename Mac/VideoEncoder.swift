@@ -43,6 +43,9 @@ final class VideoEncoder {
                                                                     : kVTProfileLevel_H264_High_AutoLevel,
             kVTCompressionPropertyKey_AverageBitRate: bitrate,
             kVTCompressionPropertyKey_ExpectedFrameRate: fps,
+            kVTCompressionPropertyKey_ColorPrimaries: kCMFormatDescriptionColorPrimaries_ITU_R_709_2,
+            kVTCompressionPropertyKey_TransferFunction: kCMFormatDescriptionTransferFunction_sRGB,
+            kVTCompressionPropertyKey_YCbCrMatrix: kCMFormatDescriptionYCbCrMatrix_ITU_R_709_2,
             kVTCompressionPropertyKey_MaxKeyFrameIntervalDuration: 5,
             kVTCompressionPropertyKey_PrioritizeEncodingSpeedOverQuality: true,
         ] as CFDictionary)

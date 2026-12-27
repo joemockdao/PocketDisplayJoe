@@ -1,5 +1,5 @@
 // Finto dispositivo per provare il controllo remoto da capo a fondo (non fa parte delle app).
-// Build: swiftc -O Shared/{ByteCoding,Wire,Link,Pairing,Dialer,Tailscale}.swift Tools/fakeremote/main.swift -o fakeremote
+// Build: swiftc -O Shared/{ByteCoding,Wire,Link,Pairing,Dialer,Tailscale}.swift Tools/fakeremote/*.swift -o fakeremote
 // Uso:   ./fakeremote [porta]   poi avvia l'app Mac con `-tcpHost 127.0.0.1 -remoteEnabled YES`.
 // Clic e tasti sono diretti a una finestra di prova propria: ogni passo si ferma se non è lei in primo piano.
 // `porta`: porta alternativa del Mac su 127.0.0.1, per passare da un proxy che rallenta la rete.
@@ -48,6 +48,8 @@ window.makeKeyAndOrderFront(nil)
 struct Seen { var config: StreamConfig?; var frames: [(at: Double, bytes: Int, key: Bool)] = []; var end: EndReason?; var cursors: [Cursor] = []; var closed = false }
 let seen = OSAllocatedUnfairLock(initialState: Seen())
 var failures = 0
+/// `SHARPNESS=1`: misura solo la nitidezza del testo.
+let sharpness = ProcessInfo.processInfo.environment["SHARPNESS"] == "1" ? Sharpness() : nil
 func now() -> Double { ProcessInfo.processInfo.systemUptime }
 func pause(_ s: Double) async { try? await Task.sleep(for: .seconds(s)) }
 @MainActor func check(_ ok: Bool, _ what: String) { print(ok ? "PASS" : "FAIL", what); if !ok { failures += 1 } }
@@ -58,9 +60,12 @@ func wait(_ seconds: Double, until done: () -> Bool) async -> Bool {
     return true
 }
 
+/// `ADAPTS=1`: chiede al Mac uno schermo con le misure di un iPad Pro 12.9".
+let adapts = ProcessInfo.processInfo.environment["ADAPTS"] == "1"
+let physicalMode = CGDisplayCopyDisplayMode(CGMainDisplayID())!
 let device = UUID(uuidString: "FA4E0000-0000-4000-8000-000000000001")!   // fisso: non riempie l'elenco del Mac di dispositivi finti
 func hello(_ purpose: Purpose) -> Message {
-    .hello(Hello(width: 2752, height: 2064, supportsHEVC: true, id: device, name: "fakeremote", purpose: purpose))
+    .hello(Hello(width: 2732, height: 2048, supportsHEVC: true, id: device, name: "fakeremote", purpose: purpose, adaptsDisplay: adapts))
 }
 
 /// Come l'app vera: chiede l'abbinamento e aspetta il Mac sulla porta del cavo.
@@ -88,8 +93,9 @@ func open(_ mac: PairedMac, _ addresses: [String], port: UInt16) async throws ->
         while let message = try? await link.receive() {
             seen.withLock {
                 switch message {
+                case .parameterSets(let sets): sharpness?.setParameterSets(sets)
                 case .config(let c): $0.config = c
-                case .frame(let d, let key, let time): link.send(.ack(time)); $0.frames.append((now(), d.count, key))
+                case .frame(let d, let key, let time): link.send(.ack(time)); sharpness?.decode(d); $0.frames.append((now(), d.count, key))
                 case .end(let reason): $0.end = reason
                 case .cursor(let cursor): $0.cursors.append(cursor)
                 default: break
@@ -126,7 +132,30 @@ func open(_ mac: PairedMac, _ addresses: [String], port: UInt16) async throws ->
     if let end = first.end { check(false, "il Mac ha chiuso: \(end)"); finish() }
     let mode = CGDisplayCopyDisplayMode(CGMainDisplayID())!
     check(first.config?.width == mode.pixelWidth && first.config?.height == mode.pixelHeight, "video dello schermo principale \(first.config.map { "\($0.codec) \($0.width)x\($0.height)" } ?? "-")")
+    if adapts {
+        check(mode.pixelWidth == 2732 && mode.pixelHeight == 2048 && mode.width == 1366, "il Mac ha adottato lo schermo del dispositivo, Retina (\(mode.width)x\(mode.height) pt)")
+        await pause(1); window.center(); await pause(0.5)
+    }
     check(first.frames.first?.key == true, "il primo frame è un keyframe")
+
+    if let sharpness {
+        probe.font = .systemFont(ofSize: 12)
+        let screen = NSScreen.screens[0].frame, content = window.convertToScreen(probe.frame)
+        let area = CGRect(x: content.minX, y: screen.height - content.maxY, width: content.width, height: content.height).insetBy(dx: 8, dy: 8)
+        let words = "Il testo piccolo deve restare nitido anche dopo uno scorrimento veloce 0123456789 ".split(separator: " ")
+        for step in 0..<180 {   // 3 secondi di testo che cambia di continuo, come durante uno scorrimento
+            probe.string = (0..<420).map { String(words[($0 * 7 + step) % words.count]) }.joined(separator: " ")
+            probe.textColor = step % 2 == 0 ? .labelColor : .systemBlue
+            await pause(1.0 / 60)
+        }
+        probe.textColor = .labelColor
+        await pause(0.12)
+        let early = sharpness.psnr(in: area)
+        await pause(2)
+        let settled = sharpness.psnr(in: area)
+        check(settled > 38, String(format: "nitidezza del testo: %.1f dB appena fermo, %.1f dB dopo 2 s", early, settled))
+        finish()
+    }
 
     func touch(_ phase: Touch.Phase, _ x: CGFloat, _ y: CGFloat, dy: Float = 0) {
         let (sx, sy) = spot(x, y)
@@ -234,6 +263,9 @@ func open(_ mac: PairedMac, _ addresses: [String], port: UInt16) async throws ->
     let replaced = await wait(10) { old.withLock { $0 } == .replaced && seen.withLock { !$0.frames.isEmpty } }
     check(replaced, "il nuovo collegamento sostituisce il precedente")
     link.cancel()
+
+    let restored = await wait(6) { CGDisplayCopyDisplayMode(CGMainDisplayID()).map { $0.pixelWidth == physicalMode.pixelWidth && $0.pixelHeight == physicalMode.pixelHeight } ?? false }
+    check(restored, "a fine sessione lo schermo del Mac è come prima (\(physicalMode.pixelWidth)x\(physicalMode.pixelHeight))")
 
     do { _ = try await Dialer.connect(to: addresses, port: port, key: .random()); check(false, "chiave sconosciuta accettata") }
     catch { check(error as? Dialer.Failure == .unauthorized, "chiave sconosciuta rifiutata") }
