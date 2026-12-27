@@ -60,7 +60,7 @@ targets:
   PocketDisplayJoeTests:
     type: bundle.unit-test
     platform: macOS
-    sources: [Shared, Tests, Mac/RateController.swift, Mac/DisplaySource.swift, Mac/KeyMap.swift, Mac/KeyboardLayout.swift, Mac/LinkState.swift, Phone/RemoteKeyboard.swift]
+    sources: [Shared, Tests, Mac/RateController.swift, Mac/DisplaySource.swift, Mac/KeyMap.swift, Mac/KeyboardLayout.swift, Mac/LinkState.swift, Phone/RemoteKeyboard.swift, Phone/Pointer/Viewport.swift]
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES

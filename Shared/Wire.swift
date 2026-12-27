@@ -56,6 +56,20 @@ struct KeyPress: Equatable {
     var isDown: Bool
 }
 
+/// Mac → dispositivo: il puntatore del Mac, disegnato dal dispositivo sopra il video. Misure in frazioni dello schermo.
+struct Cursor: Equatable {
+    struct Shape: Equatable {
+        var width: Float
+        var height: Float
+        var hotX: Float     // punto attivo, in frazioni dell'immagine
+        var hotY: Float
+        var png: Data
+    }
+    var x: Float
+    var y: Float
+    var shape: Shape?       // presente solo quando cambia
+}
+
 /// Mac → dispositivo: perché il Mac chiude una sessione di controllo. Dopo questo messaggio non ci si ricollega da soli.
 enum EndReason: UInt8, CaseIterable { case stopped, replaced, permissions, failed }
 
@@ -71,10 +85,11 @@ enum Message: Equatable {
     case text(String)          // testo già composto (tastiera su schermo, dettatura, emoji)
     case ack(UInt64)           // dispositivo → Mac: ricevuto il frame con questo `time`
     case end(EndReason)
+    case cursor(Cursor)
 }
 
 extension Message {
-    private enum Kind: UInt8 { case hello = 1, config, parameterSets, frame, touch, keyframeRequest, pair, key, text, ack, end }
+    private enum Kind: UInt8 { case hello = 1, config, parameterSets, frame, touch, keyframeRequest, pair, key, text, ack, end, cursor }
 
     /// Frame completo pronto per il socket.
     func encoded() -> Data {
@@ -119,6 +134,10 @@ extension Message {
         case .end(let reason):
             kind = .end
             body.put(reason.rawValue)
+        case .cursor(let c):
+            kind = .cursor
+            body.put(c.x); body.put(c.y)
+            if let s = c.shape { body.put(s.width); body.put(s.height); body.put(s.hotX); body.put(s.hotY); body.put(s.png) }
         }
         var out = ByteWriter()
         out.put(UInt32(body.data.count + 1)); out.put(kind.rawValue); out.put(body.data)
@@ -178,6 +197,14 @@ extension Message {
         case .end:
             guard let reason = r.get(UInt8.self).flatMap(EndReason.init(rawValue:)) else { return nil }
             self = .end(reason)
+        case .cursor:
+            guard let x = r.float(), let y = r.float() else { return nil }
+            var cursor = Cursor(x: x, y: y)
+            if r.remaining > 0 {
+                guard let w = r.float(), let h = r.float(), let hotX = r.float(), let hotY = r.float() else { return nil }
+                cursor.shape = Cursor.Shape(width: w, height: h, hotX: hotX, hotY: hotY, png: r.rest())
+            }
+            self = .cursor(cursor)
         }
     }
 }

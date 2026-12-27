@@ -40,6 +40,7 @@ final class FakeMac {
                 guard (try? await new.start()) != nil else { return }
                 link.withLock { $0 = new }
                 new.send(.config(StreamConfig(codec: .hevc, width: 1920, height: 1080, fps: 60)))
+                new.send(.cursor(Cursor(x: 0.5, y: 0.5)))
                 while let message = try? await new.receive() { received.withLock { $0.append(message) } }
             }
         }

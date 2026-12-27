@@ -3,6 +3,7 @@ import SwiftUI
 /// Barra sotto il Mac controllato: chiusura, tasti che mancano al dispositivo, tastiera. Si può ridurre.
 struct ControlBar: View {
     let keyboard: RemoteKeyboard
+    let pointer: PointerController
     let disconnect: () -> Void
     @State private var isExpanded = true
 
@@ -11,6 +12,10 @@ struct ControlBar: View {
             if isExpanded {
                 BarButton(symbol: "xmark", label: "action.disconnect_mac", tint: Theme.danger, action: disconnect)
                     .accessibilityIdentifier("bar-disconnect")
+                BarButton(symbol: pointer.mode == .trackpad ? "rectangle.and.hand.point.up.left" : "hand.tap", label: .key("pointer.\(pointer.mode.rawValue)")) {
+                    pointer.mode = pointer.mode == .trackpad ? .direct : .trackpad
+                }
+                .accessibilityIdentifier("bar-pointer")
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) { keys }.frame(maxWidth: .infinity)
                 }
@@ -44,7 +49,7 @@ struct ControlBar: View {
     }
 }
 
-private struct BarButton: View {
+struct BarButton: View {
     let symbol: String
     let label: LocalizedStringKey
     var tint = Color.white

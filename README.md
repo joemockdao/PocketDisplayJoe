@@ -87,6 +87,13 @@ Paired iPhones are listed in the Mac panel (**Forget** removes one); the iPhone 
 3. On the device choose **Remote control** and connect the cable once: it receives the key and the Mac's addresses (Tailscale IP and `.local` name).
 4. From then on, no cable: tap **Connect**. If the address changes, edit it from the **⋯** menu.
 
+**Pointer.** The first button after the close button switches between two modes:
+
+- **Trackpad** (default on iPhone): slide a finger to move the pointer, tap to click, hold and slide to drag. Slow movements are precise, fast ones cross the screen.
+- **Direct touch** (default on iPad): click and drag right where you touch.
+
+In both, two fingers scroll (with inertia), a two-finger tap right-clicks, and a pinch zooms up to 5×. The device draws the pointer itself, so it responds without waiting for the video.
+
 The Mac must be awake and logged in. One device at a time controls the Mac: a new connection replaces the previous one.
 
 ## ⚙️ How It Works

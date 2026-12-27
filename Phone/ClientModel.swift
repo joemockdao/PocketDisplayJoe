@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 
 /// Le due funzioni dell'app sul dispositivo. `rawValue` è il frammento delle chiavi `mode.<nome>`.
 enum ClientMode: String, CaseIterable {
@@ -17,6 +18,7 @@ final class ClientModel {
     let receiver: Receiver
     let remote: RemoteClient
     let keyboard: RemoteKeyboard
+    let pointer: PointerController
 
     var mode = UserDefaults.standard.string(forKey: "mode").flatMap(ClientMode.init) ?? .extend {
         didSet {
@@ -33,7 +35,8 @@ final class ClientModel {
         self.player = player
         self.macs = macs
         receiver = Receiver(player: player, macs: macs)
-        remote = RemoteClient(player: player)
+        pointer = PointerController(defaultMode: UIDevice.current.userInterfaceIdiom == .pad ? .direct : .trackpad) { player.send($0) }
+        remote = RemoteClient(player: player, pointer: pointer)
         keyboard = RemoteKeyboard { player.send($0) }
     }
 
@@ -50,6 +53,7 @@ final class ClientModel {
 
     func disconnect() {
         keyboard.reset()
+        pointer.reset()
         remote.disconnect()
     }
 

@@ -14,7 +14,7 @@ final class ScreenCapture: NSObject, SCStreamOutput, SCStreamDelegate {
 
     init(queue: DispatchQueue) { self.queue = queue }
 
-    func start(displayID: CGDirectDisplayID, width: Int, height: Int, fps: Int) async throws {
+    func start(displayID: CGDirectDisplayID, width: Int, height: Int, fps: Int, showsCursor: Bool) async throws {
         let display = try await findDisplay(displayID)
         let config = SCStreamConfiguration()
         config.width = width
@@ -22,7 +22,7 @@ final class ScreenCapture: NSObject, SCStreamOutput, SCStreamDelegate {
         config.pixelFormat = kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
         config.minimumFrameInterval = CMTime(value: 1, timescale: CMTimeScale(fps))
         config.queueDepth = 3
-        config.showsCursor = true
+        config.showsCursor = showsCursor
 
         let stream = SCStream(filter: SCContentFilter(display: display, excludingWindows: []),
                               configuration: config, delegate: self)

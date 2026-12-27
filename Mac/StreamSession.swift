@@ -57,12 +57,17 @@ final class StreamSession: @unchecked Sendable {   // stato mutabile protetto da
         capture.onStop = { [link] _ in link.cancel() }   // senza cattura la sessione non ha senso: si chiude e si riparte
         link.send(.config(StreamConfig(codec: codec, width: size.width, height: size.height, fps: Self.fps)))
         await display.prepare()
-        try await capture.start(displayID: display.id, width: size.width, height: size.height, fps: Self.fps)
+        try await capture.start(displayID: display.id, width: size.width, height: size.height, fps: Self.fps,
+                                showsCursor: hello.purpose == .extend)   // nel controllo remoto lo disegna il dispositivo
         defer { Task { await capture.stop() } }
         onEvent(.streaming(StreamInfo(codec: codec, width: size.width, height: size.height, fps: Self.fps, transport: transport, purpose: hello.purpose)))
 
         let housekeeping = Task { await everySecond(watching: display) }
         defer { housekeeping.cancel() }
+        let cursor = hello.purpose == .control ? Task { @MainActor [link] in
+            await CursorMonitor(bounds: { display.bounds }, send: link.send).run()
+        } : nil
+        defer { cursor?.cancel() }
         try await receiveInput(for: display, allowsKeyboard: hello.purpose == .control)
     }
 

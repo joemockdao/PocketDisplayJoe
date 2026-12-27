@@ -1,30 +1,37 @@
-import AVFoundation
 import SwiftUI
 import UIKit
 
-/// Superficie video + input. Un dito = mouse, due dita = scroll, tocco con due dita = clic destro;
-/// funzionano anche mouse, trackpad e tastiera collegati all'iPad.
+/// Superficie video + input. Un dito va all'interprete della modalità scelta; due dita = scorrimento, zoom o clic destro.
+/// Funzionano anche mouse, trackpad e tastiera collegati al dispositivo.
 final class ScreenView: UIView {
-    var onTouch: ((Touch) -> Void)?
     var onResize: ((CGSize) -> Void)?
-    /// Dimensioni del video: servono a escludere le bande nere dalle coordinate.
-    var videoSize: CGSize?
     /// Presente solo nel controllo remoto.
     var keyboard: RemoteKeyboard?
 
     private let videoLayer: CALayer
-    private var beginTask: DispatchWorkItem?   // il "mouse down" parte dopo 50 ms: se arriva un 2° dito è un altro gesto
-    private var isDown = false
+    private let cursorLayer = CursorLayer()
+    private let pointer: PointerController
+    private let trackpad: TrackpadInterpreter
+    private let direct: DirectInterpreter
+    private var active: TouchInterpreter?      // chi sta seguendo il dito in questo momento
     private var isGesture = false              // più dita sullo schermo: nessun clic finché non si alzano tutte
-    private var lastPoint = CGPoint.zero
+    private var videoSize = CGSize.zero
+    private var isRemote = false
     private let hiddenKeyboard = UIView()      // al posto della tastiera su schermo quando non serve
-    fileprivate var showsKeyboard = false
+    private var showsKeyboard = false
+    private lazy var pinch = UIPinchGestureRecognizer(target: self, action: #selector(pinched))
+    private var pinchCenter = CGPoint.zero
 
-    init(videoLayer: CALayer) {
+    init(videoLayer: CALayer, pointer: PointerController) {
         self.videoLayer = videoLayer
+        self.pointer = pointer
+        trackpad = TrackpadInterpreter(pointer: pointer)
+        direct = DirectInterpreter(pointer: pointer)
         super.init(frame: .zero)
         backgroundColor = .black
+        clipsToBounds = true
         layer.addSublayer(videoLayer)
+        layer.addSublayer(cursorLayer)
         isMultipleTouchEnabled = true
         isAccessibilityElement = true
         accessibilityTraits = .allowsDirectInteraction   // con VoiceOver i gesti arrivano comunque al Mac
@@ -41,6 +48,7 @@ final class ScreenView: UIView {
         secondary.numberOfTouchesRequired = 2
         addGestureRecognizer(secondary)
 
+        addGestureRecognizer(pinch)
         addGestureRecognizer(UIHoverGestureRecognizer(target: self, action: #selector(hovered)))
         addInteraction(UIPointerInteraction(delegate: self))
     }
@@ -48,12 +56,36 @@ final class ScreenView: UIView {
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        videoLayer.frame = bounds
-        CATransaction.commit()
+        pointer.layout(bounds: bounds.size, video: videoSize, fillsWidth: showsKeyboard)
+        refresh()
         let scale = window?.screen.nativeScale ?? UIScreen.main.nativeScale
         onResize?(CGSize(width: bounds.width * scale, height: bounds.height * scale))
+    }
+
+    /// Allinea la vista allo stato: inquadratura, puntatore e tastiera.
+    func update(video: CGSize?, keyboard: RemoteKeyboard?) {
+        videoSize = video ?? .zero
+        isRemote = keyboard != nil
+        pinch.isEnabled = isRemote
+        self.keyboard = keyboard
+        if keyboard == nil { if isFirstResponder { resignFirstResponder() } } else if !isFirstResponder { becomeFirstResponder() }
+        let wantsKeyboard = keyboard?.isOnScreen ?? false
+        if showsKeyboard != wantsKeyboard {
+            showsKeyboard = wantsKeyboard
+            reloadInputViews()
+        }
+        pointer.layout(bounds: bounds.size, video: videoSize, fillsWidth: showsKeyboard)
+        refresh()
+    }
+
+    private func refresh() {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        let frame = pointer.viewport.frame
+        videoLayer.frame = frame
+        cursorLayer.isHidden = !isRemote || videoSize == .zero
+        cursorLayer.show(pointer.shape, at: pointer.viewport.position(of: pointer.position), videoFrame: frame)
+        CATransaction.commit()
     }
 
     /// Diagnostica: mostra le statistiche di ricezione in alto (avvio con `-showStats YES`).
@@ -68,87 +100,89 @@ final class ScreenView: UIView {
         sink.onStats = { label.text = " " + $0 }
     }
 
-    // MARK: Puntatore
-
-    private func send(_ phase: Touch.Phase, at point: CGPoint, delta: CGPoint = .zero) {
-        let area = videoSize.map { AVMakeRect(aspectRatio: $0, insideRect: bounds) } ?? bounds
-        guard area.width > 0, area.height > 0 else { return }
-        onTouch?(Touch(phase: phase,
-                       x: Float(min(max((point.x - area.minX) / area.width, 0), 1)),
-                       y: Float(min(max((point.y - area.minY) / area.height, 0), 1)),
-                       dx: Float(delta.x), dy: Float(delta.y)))
-    }
-
-    private func beginNow() {
-        beginTask?.cancel(); beginTask = nil
-        guard !isDown else { return }
-        isDown = true
-        send(.began, at: lastPoint)
-    }
-
-    private func endNow() {
-        beginTask?.cancel(); beginTask = nil
-        if isDown { send(.ended, at: lastPoint); isDown = false }
-    }
+    // MARK: Un dito
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        lastPoint = touches.first?.location(in: self) ?? .zero
-        if event?.buttonMask.contains(.secondary) == true { isGesture = true; return send(.secondaryClick, at: lastPoint) }
-        if activeTouches(event) > 1 { isGesture = true; return endNow() }
-        if touches.first?.type == .indirectPointer { return beginNow() }   // mouse: nessuna ambiguità, clic immediato
-        let work = DispatchWorkItem { [weak self] in self?.beginNow() }
-        beginTask = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05, execute: work)
+        guard let touch = touches.first else { return }
+        let point = touch.location(in: self)
+        if event?.buttonMask.contains(.secondary) == true {
+            isGesture = true
+            pointer.move(to: point)
+            return pointer.post(.secondaryClick)
+        }
+        guard activeTouches(event) == 1 else { return stopFollowing() }
+        let isMouse = touch.type == .indirectPointer
+        active = isRemote && !isMouse && pointer.mode == .trackpad ? trackpad : direct
+        active?.began(at: point)
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard !isGesture, let touch = touches.first else { return }
-        lastPoint = touch.location(in: self)
-        if isDown { send(.moved, at: lastPoint) }
+        for step in event?.coalescedTouches(for: touch) ?? [touch] { active?.moved(to: step.location(in: self), time: step.timestamp) }
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        if !isGesture { beginNow(); endNow() }   // tap veloce: down+up
+        if !isGesture { active?.ended() }
         finish(event)
     }
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
-        endNow()
+        stopFollowing()
         finish(event)
     }
 
-    private func finish(_ event: UIEvent?) { if activeTouches(event) == 0 { isGesture = false } }
+    private func stopFollowing() {
+        isGesture = true
+        active?.cancelled()
+        active = nil
+    }
+
+    private func finish(_ event: UIEvent?) { if activeTouches(event) == 0 { isGesture = false; active = nil } }
 
     private func activeTouches(_ event: UIEvent?) -> Int {
         event?.allTouches?.filter { $0.phase != .ended && $0.phase != .cancelled }.count ?? 0
     }
 
+    // MARK: Due dita
+
+    /// Nel tocco diretto si agisce dove sono le dita; in modalità trackpad, dove si trova il puntatore.
+    private func aim(at point: CGPoint) { if !isRemote || pointer.mode == .direct { pointer.move(to: point) } }
+
     @objc private func scrolled(_ pan: UIPanGestureRecognizer) {
-        guard pan.state == .changed else { return }
-        let delta = pan.translation(in: self)
-        pan.setTranslation(.zero, in: self)
-        send(.scroll, at: pan.location(in: self), delta: delta)
+        switch pan.state {
+        case .began: aim(at: pan.location(in: self))
+        case .changed:
+            pointer.scroll(by: pan.translation(in: self))
+            pan.setTranslation(.zero, in: self)
+        case .ended: pointer.coast(from: pan.velocity(in: self))
+        default: break
+        }
     }
 
-    @objc private func secondaryTapped(_ tap: UITapGestureRecognizer) { send(.secondaryClick, at: tap.location(in: self)) }
+    @objc private func secondaryTapped(_ tap: UITapGestureRecognizer) {
+        aim(at: tap.location(in: self))
+        pointer.post(.secondaryClick)
+    }
+
+    @objc private func pinched(_ pinch: UIPinchGestureRecognizer) {
+        let center = pinch.location(in: self)
+        if pinch.state == .changed, pinch.numberOfTouches == 2 {
+            pointer.zoom(by: pinch.scale, around: center, pan: CGPoint(x: center.x - pinchCenter.x, y: center.y - pinchCenter.y))
+        }
+        pinchCenter = center
+        pinch.scale = 1
+    }
 
     @objc private func hovered(_ hover: UIHoverGestureRecognizer) {
-        if hover.state == .began || hover.state == .changed, !isDown { send(.hover, at: hover.location(in: self)) }
+        guard hover.state == .began || hover.state == .changed, active == nil else { return }
+        pointer.move(to: hover.location(in: self))
+        pointer.post(.hover)
     }
 
     // MARK: Tastiera
 
     override var canBecomeFirstResponder: Bool { keyboard != nil }
     override var inputView: UIView? { showsKeyboard ? nil : hiddenKeyboard }
-
-    /// Collega o scollega la tastiera; quella su schermo compare solo su richiesta, quella fisica funziona sempre.
-    func update(keyboard: RemoteKeyboard?, isOnScreen: Bool) {
-        self.keyboard = keyboard
-        if keyboard == nil { if isFirstResponder { resignFirstResponder() } } else if !isFirstResponder { becomeFirstResponder() }
-        guard showsKeyboard != isOnScreen else { return }
-        showsKeyboard = isOnScreen
-        reloadInputViews()
-    }
 
     override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         guard let keyboard else { return super.pressesBegan(presses, with: event) }
@@ -179,24 +213,24 @@ extension ScreenView: UIKeyInput {
 extension ScreenView: UIPointerInteractionDelegate {
     /// Sul video si vede già il puntatore del Mac: quello dell'iPad sarebbe un doppione.
     func pointerInteraction(_ interaction: UIPointerInteraction, styleFor region: UIPointerRegion) -> UIPointerStyle? {
-        videoSize == nil ? nil : .hidden()
+        isRemote ? .hidden() : nil
     }
 }
 
 struct ScreenViewRepresentable: UIViewRepresentable {
     let player: StreamPlayer
+    let pointer: PointerController
     let keyboard: RemoteKeyboard?
 
     func makeUIView(context: Context) -> ScreenView {
-        let view = ScreenView(videoLayer: player.sink.layer)
-        view.onTouch = { player.send(.touch($0)) }
+        let view = ScreenView(videoLayer: player.sink.layer, pointer: pointer)
         view.onResize = { player.viewSizeChanged($0) }
         if UserDefaults.standard.bool(forKey: "showStats") { view.showStats(from: player.sink) }
         return view
     }
 
     func updateUIView(_ view: ScreenView, context: Context) {
-        view.videoSize = player.config.map { CGSize(width: $0.width, height: $0.height) }
-        view.update(keyboard: keyboard, isOnScreen: keyboard?.isOnScreen ?? false)
+        _ = (pointer.viewport, pointer.position, pointer.shape)   // ridisegna quando cambiano
+        view.update(video: player.config.map { CGSize(width: $0.width, height: $0.height) }, keyboard: keyboard)
     }
 }

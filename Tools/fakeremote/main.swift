@@ -45,7 +45,7 @@ window.makeKeyAndOrderFront(nil)
 
 // MARK: Utilità
 
-struct Seen { var config: StreamConfig?; var frames: [(at: Double, bytes: Int, key: Bool)] = []; var end: EndReason?; var closed = false }
+struct Seen { var config: StreamConfig?; var frames: [(at: Double, bytes: Int, key: Bool)] = []; var end: EndReason?; var cursors: [Cursor] = []; var closed = false }
 let seen = OSAllocatedUnfairLock(initialState: Seen())
 var failures = 0
 func now() -> Double { ProcessInfo.processInfo.systemUptime }
@@ -91,6 +91,7 @@ func open(_ mac: PairedMac, _ addresses: [String], port: UInt16) async throws ->
                 case .config(let c): $0.config = c
                 case .frame(let d, let key, let time): link.send(.ack(time)); $0.frames.append((now(), d.count, key))
                 case .end(let reason): $0.end = reason
+                case .cursor(let cursor): $0.cursors.append(cursor)
                 default: break
                 }
             }
@@ -142,6 +143,10 @@ func open(_ mac: PairedMac, _ addresses: [String], port: UInt16) async throws ->
         let target = spot(0.5, 0.5), cursor = CGEvent(source: nil)!.location, bounds = CGDisplayBounds(CGMainDisplayID())
         check(abs(cursor.x - CGFloat(target.0) * bounds.width) < 2 && abs(cursor.y - CGFloat(target.1) * bounds.height) < 2, "movimento senza clic")
         check(probe.events.isEmpty, "il movimento non clicca")
+        let followed = await wait(2) { seen.withLock { $0.cursors.last.map { abs($0.x - target.0) < 0.01 && abs($0.y - target.1) < 0.01 } ?? false } }
+        check(followed, "il Mac comunica la posizione del puntatore")
+        let shapes = seen.withLock { $0.cursors.compactMap(\.shape) }
+        check(shapes.contains { NSImage(data: $0.png) != nil && $0.width > 0 }, "e la sua forma (\(shapes.count), \(shapes.last?.png.count ?? 0) B)")
 
         touch(.began, 0.5, 0.5); touch(.ended, 0.5, 0.5)
         let clicked = await wait(2) { got("down1") && got("up") }

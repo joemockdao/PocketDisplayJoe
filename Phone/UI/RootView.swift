@@ -8,10 +8,17 @@ struct RootView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ScreenViewRepresentable(player: model.player, keyboard: model.isControlling ? model.keyboard : nil)
-                .gestureHint(whenStreaming: model.player.isStreaming)
+            ScreenViewRepresentable(player: model.player, pointer: model.pointer, keyboard: model.isControlling ? model.keyboard : nil)
+                .gestureHint(model.player.isStreaming ? GestureSet(isControlling: model.isControlling, mode: model.pointer.mode) : nil)
+                .overlay(alignment: .topTrailing) {
+                    if model.isControlling, model.pointer.isZoomed {
+                        BarButton(symbol: "minus.magnifyingglass", label: "action.zoom_out", isOn: true, action: model.pointer.resetZoom)
+                            .accessibilityIdentifier("bar-zoom")
+                            .padding(12).padding(.top, 12).transition(.opacity)
+                    }
+                }
             if model.isControlling {
-                ControlBar(keyboard: model.keyboard, disconnect: model.disconnect).transition(.move(edge: .bottom))
+                ControlBar(keyboard: model.keyboard, pointer: model.pointer, disconnect: model.disconnect).transition(.move(edge: .bottom))
             }
         }
         .ignoresSafeArea(.container, edges: model.isControlling ? .top : .vertical)   // in orizzontale evita solo notch/Dynamic Island

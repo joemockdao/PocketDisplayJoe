@@ -1,5 +1,4 @@
-import CoreGraphics
-import Foundation
+import AppKit
 
 /// Trasforma i tocchi in eventi mouse/scroll sul display trasmesso (richiede Accessibilità).
 final class PointerInjector {
@@ -18,7 +17,7 @@ final class PointerInjector {
         case .hover: post(.mouseMoved, at: point, flags)
         case .began:
             post(.mouseMoved, at: point, flags)
-            let isRepeat = Date().timeIntervalSince(lastDown.time) < 0.35 && hypot(point.x - lastDown.point.x, point.y - lastDown.point.y) < 12
+            let isRepeat = Date().timeIntervalSince(lastDown.time) < NSEvent.doubleClickInterval && hypot(point.x - lastDown.point.x, point.y - lastDown.point.y) < 12
             clickCount = isRepeat ? clickCount + 1 : 1
             lastDown = (Date(), point)
             pressedAt = point

@@ -11,7 +11,8 @@ final class RemoteControlUITests: XCTestCase {
         executionTimeAllowance = 120
         mac = FakeMac()
         app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(it)", "-AppleLocale", "it_IT",
+        app.launchArguments = name.contains("Trackpad") ? ["-pointerMode", "trackpad"] : ["-pointerMode", "direct"]
+        app.launchArguments += ["-AppleLanguages", "(it)", "-AppleLocale", "it_IT",
                                "-mode", "control"]   // in "Secondo schermo" il pallino pulsa sempre e XCTest attenderebbe la quiete
         app.launch()
         while row.waitForExistence(timeout: 1) { forget() }
@@ -98,6 +99,46 @@ final class RemoteControlUITests: XCTestCase {
         mac.clear()
         macScreen.twoFingerTap()
         try await expect("clic destro, senza clic sinistro") { m in self.touches(m).map(\.phase) == [.secondaryClick] }
+    }
+
+    func testTrackpadGestures() async throws {
+        try await connect()
+        capture("trackpad")
+        let corner = macScreen.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.3))
+        corner.tap()
+        try await expect("il tocco clicca dov'è il puntatore, non sotto il dito") { m in
+            let t = self.touches(m)
+            return t.map(\.phase) == [.began, .ended] && t.allSatisfy { abs($0.x - 0.5) < 0.01 && abs($0.y - 0.5) < 0.01 }
+        }
+        mac.clear()
+        corner.press(forDuration: 0.05, thenDragTo: corner.withOffset(CGVector(dx: 100, dy: 0)))
+        try await expect("il dito sposta il puntatore senza cliccare") { m in
+            let t = self.touches(m)
+            return t.count > 3 && t.allSatisfy { $0.phase == .hover } && t.last!.x > 0.55 && abs(t.last!.y - 0.5) < 0.03
+        }
+        mac.clear()
+        corner.press(forDuration: 0.8, thenDragTo: corner.withOffset(CGVector(dx: 80, dy: 0)))
+        try await expect("tenere premuto trascina") { m in
+            let p = self.touches(m).map(\.phase)
+            return p.first == .began && p.last == .ended && p.contains(.moved) && !p.contains(.hover)
+        }
+        mac.clear()
+        macScreen.twoFingerTap()
+        try await expect("clic destro") { m in self.touches(m).map(\.phase) == [.secondaryClick] }
+
+        macScreen.pinch(withScale: 3, velocity: 3)
+        XCTAssertTrue(app.buttons["bar-zoom"].waitForExistence(timeout: 3), "zoom")
+        capture("zoom")
+        mac.clear()
+        corner.tap()
+        try await expect("con lo zoom il clic resta sul puntatore") { m in self.touches(m).map(\.phase) == [.began, .ended] }
+        app.buttons["bar-zoom"].tap()
+        XCTAssertTrue(app.buttons["bar-zoom"].waitForNonExistence(timeout: 3))
+
+        app.buttons["bar-pointer"].tap()
+        mac.clear()
+        corner.tap()
+        try await expect("tocco diretto dopo il cambio") { m in self.touches(m).first.map { $0.x < 0.3 } ?? false }
     }
 
     func testKeys() async throws {

@@ -31,7 +31,8 @@ final class StreamPlayer {
     }
 
     /// Riproduce finché il collegamento regge, poi lancia. Un nuovo stream sostituisce quello in corso.
-    func play(_ new: Link, for purpose: Purpose, playout: Double, onPair: (PairedMac) -> Void = { _ in }) async throws {
+    func play(_ new: Link, for purpose: Purpose, playout: Double, onPair: (PairedMac) -> Void = { _ in },
+              onCursor: (Cursor) -> Void = { _ in }) async throws {
         link?.cancel()
         link = new
         config = nil
@@ -49,6 +50,7 @@ final class StreamPlayer {
                 new.send(.ack(time))
                 sink.enqueue(data, keyframe: keyframe, time: time)
             case .pair(let mac): onPair(mac)
+            case .cursor(let cursor): onCursor(cursor)
             case .end(let reason): throw Ended(reason: reason)
             default: break
             }

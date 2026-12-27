@@ -24,6 +24,10 @@ import Testing
     @Test func input() {
         for m in [Message.key(KeyPress(usage: 0xE3, isDown: true)), .text("perché 👨‍👩‍👧 €"), .ack(.max), .end(.replaced)] { #expect(roundTrip(m) == m) }
     }
+    @Test func cursor() {
+        let shape = Cursor.Shape(width: 0.01, height: 0.02, hotX: 0.1, hotY: 0.2, png: Data([1, 2, 3]))
+        for m in [Message.cursor(Cursor(x: 0.5, y: -0.1)), .cursor(Cursor(x: 1, y: 0, shape: shape))] { #expect(roundTrip(m) == m) }
+    }
     @Test func customAddressComesFirst() {
         var mac = PairedMac(id: UUID(), name: "", key: .random(), addresses: ["a", "b"])
         #expect(mac.candidates == ["a", "b"])

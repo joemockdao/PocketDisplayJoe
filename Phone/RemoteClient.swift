@@ -25,9 +25,10 @@ final class RemoteClient {
 
     private static let retries = 5
     private let player: StreamPlayer
+    private let pointer: PointerController
     private var task: Task<Void, Never>?
 
-    init(player: StreamPlayer) { self.player = player }
+    init(player: StreamPlayer, pointer: PointerController) { self.player = player; self.pointer = pointer }
 
     func connect(to mac: PairedMac) {
         task?.cancel()
@@ -54,7 +55,7 @@ final class RemoteClient {
                 attemptsLeft = Self.retries
                 try await withTaskCancellationHandler {
                     defer { link.cancel() }
-                    try await player.play(link, for: .control, playout: VideoSink.networkPlayout)
+                    try await player.play(link, for: .control, playout: VideoSink.networkPlayout, onCursor: pointer.update)
                 } onCancel: { link.cancel() }
             } catch let ended as StreamPlayer.Ended {
                 failure = .ended(ended.reason)
