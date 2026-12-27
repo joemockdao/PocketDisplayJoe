@@ -7,7 +7,7 @@
 <h3 align="center">PocketDisplayJoe</h3>
 
 <p align="center">
-  <b>Use your iPhone as a second display for your Mac — over USB or Wi-Fi, with touch as mouse. Native Swift &amp; SwiftUI.</b>
+  <b>Use your iPhone or iPad as a second display for your Mac, or to control it remotely over Tailscale. Native Swift &amp; SwiftUI.</b>
 </p>
 
 <p align="center">
@@ -23,7 +23,12 @@
 
 ---
 
-PocketDisplayJoe turns an iPhone into an extra monitor for your MacBook or Mac mini. Touch works as a mouse: one finger clicks and drags, two fingers scroll.
+PocketDisplayJoe has two modes, chosen on the iPhone or iPad:
+
+- **Second display** – an extra monitor for your MacBook or Mac mini, over USB or Wi-Fi.
+- **Remote control** – see and use the Mac's main screen with touch, mouse and keyboard, at home or anywhere through [Tailscale](https://tailscale.com).
+
+Touch works as a mouse: one finger clicks and drags, two fingers scroll, a two-finger tap right-clicks.
 
 <p align="center">
   <img src="screenshots/iphone-waiting.png" alt="PocketDisplayJoe on the iPhone" width="560">
@@ -34,6 +39,7 @@ PocketDisplayJoe turns an iPhone into an extra monitor for your MacBook or Mac m
 
 - **Real second display** – a virtual monitor sized to your iPhone's screen (HiDPI, 60 fps), so you can drag windows onto it.
 - **Hardware video pipeline** – ScreenCaptureKit → VideoToolbox (HEVC, with automatic H.264 fallback) → hardware decoding on the iPhone.
+- **Remote control** – off by default; touch, trackpad, mouse, on-screen and hardware keyboard, shortcuts, automatic reconnection, and a bitrate that adapts to slow networks.
 - **USB or Wi-Fi** – the cable needs no setup; Wi-Fi is encrypted (TLS with a pre-shared key) and works only with devices you paired.
 - **Private by design** – no accounts, no cloud, no analytics. Everything stays between your two devices.
 - **Native and small** – Swift/SwiftUI only, no third-party dependencies (~2,500 lines).
@@ -46,7 +52,7 @@ PocketDisplayJoe turns an iPhone into an extra monitor for your MacBook or Mac m
 | | |
 |---|---|
 | Mac | macOS 14 or later (developed on macOS 27 with Xcode 27.1, Apple Silicon) |
-| iPhone | iOS 17 or later, landscape only |
+| iPhone / iPad | iOS / iPadOS 17 or later (iPhone landscape only) |
 | Build tools | Xcode, [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) |
 | Signing | A free Apple ID is enough (Xcode → Settings → Accounts) |
 
@@ -74,6 +80,15 @@ The first connection must be made **with the cable**: the Mac sends the iPhone a
 
 Paired iPhones are listed in the Mac panel (**Forget** removes one); the iPhone has a **Forget paired Macs** button. Re-connecting the cable pairs again.
 
+### 🖱️ Remote control over Tailscale
+
+1. Install Tailscale on the Mac and on the iPhone or iPad, with the same account, and keep it connected.
+2. In the Mac panel turn on **Remote control** (it is off by default).
+3. On the device choose **Remote control** and connect the cable once: it receives the key and the Mac's addresses (Tailscale IP and `.local` name).
+4. From then on, no cable: tap **Connect**. If the address changes, edit it from the **⋯** menu.
+
+The Mac must be awake and logged in. One device at a time controls the Mac: a new connection replaces the previous one.
+
 ## ⚙️ How It Works
 
 ```
@@ -85,6 +100,8 @@ CGVirtualDisplay ─▶ ScreenCaptureKit ─▶ VideoToolbox ──▶ AVSampleB
 ```
 
 - **Transport:** the iPhone listens, the Mac connects. Over USB the Mac talks to `usbmuxd` (the same service Xcode uses) which forwards to a loopback-only port on the iPhone. Over Wi-Fi the iPhone advertises `_pocketdisplay._tcp` and accepts only TLS 1.2 connections authenticated with the pre-shared key.
+- **Remote control:** the direction is reversed: the Mac listens on TCP port 9001 (IPv4) only while the switch is on and at least one device is paired, and accepts only TLS connections authenticated with a paired key. It streams the main display and is the only mode that accepts keyboard input.
+- **Adaptive bitrate:** the device acknowledges every frame; when acknowledgements lag, the Mac skips frames and lowers the bitrate, then raises it again.
 - **Pairing:** the key travels only through the cable and is accepted by the iPhone only when it arrives over the cable.
 - **Low latency:** no B-frames, frames are dropped *before* encoding when the link is congested, and the Wi-Fi path adds a small 50 ms playout buffer driven by capture timestamps to absorb radio jitter (the cable path has none).
 - **Wire protocol:** length-prefixed binary messages (`Shared/Wire.swift`).
@@ -95,9 +112,10 @@ CGVirtualDisplay ─▶ ScreenCaptureKit ─▶ VideoToolbox ──▶ AVSampleB
 |---|---|
 | `Shared/` | Wire protocol, `Link` (network framing, TLS-PSK), pairing/Keychain, shared SwiftUI components, localization catalog |
 | `Mac/` | Virtual display, capture, encoder, usbmuxd client, Bonjour, input injection, menu bar UI |
-| `Phone/` | Listeners, video sink (decoder/renderer), touch handling, UI |
-| `Tests/` | Swift Testing: protocol, pairing, localization completeness |
-| `Tools/` | `fakephone` (fake iPhone for end-to-end tests), `icongen` (regenerates the app icons) |
+| `Phone/` | iPhone and iPad app: second-display listeners, remote-control client, video player, touch and keyboard, UI |
+| `Tests/` | Swift Testing: protocol, pairing, TLS dialing, bitrate, keyboard, localization completeness |
+| `UITests/` | XCUITest on iPhone/iPad simulators, against a fake Mac |
+| `Tools/` | `fakephone` and `fakeremote` (fake devices for end-to-end tests of the two modes), `icongen` (regenerates the app icons) |
 | `Config/` | Build settings; `Local.xcconfig` holds your personal values |
 
 Run the tests with `xcodebuild -project PocketDisplayJoe.xcodeproj -scheme PocketDisplayJoeMac -destination 'platform=macOS' test`. Code comments are in Italian.
@@ -116,6 +134,7 @@ Not tested: Intel Macs (the H.264 fallback exists for Macs without a hardware HE
 - The Mac app is not sandboxed (needed for input injection and `usbmuxd`).
 - The first Wi-Fi pairing requires the cable; there is no QR/code pairing.
 - Wi-Fi uses TLS 1.2 with a pre-shared key: authenticated and encrypted, but without forward secrecy. The USB channel is not encrypted (it is point-to-point).
+- Remote control shows the main display only, without audio or clipboard sharing. It cannot wake a sleeping Mac or reach the login window.
 - The iPhone app must stay in the foreground; iOS suspends it when the screen locks.
 - Wi-Fi adds ~50 ms of video latency compared to the cable. Landscape and dark theme only.
 

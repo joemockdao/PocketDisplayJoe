@@ -50,6 +50,10 @@ final class VideoEncoder {
         guard prepared == noErr else { throw Failure.create(prepared) }   // es. HEVC non supportato da questo Mac
     }
 
+    func setBitrate(_ bitrate: Int) {
+        VTSessionSetProperty(session, key: kVTCompressionPropertyKey_AverageBitRate, value: bitrate as CFNumber)
+    }
+
     deinit { VTCompressionSessionInvalidate(session) }
 
     func encode(_ pixels: CVPixelBuffer, pts: CMTime, keyframe: Bool = false) {

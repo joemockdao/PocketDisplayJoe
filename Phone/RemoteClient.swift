@@ -1,0 +1,72 @@
+import Foundation
+import Observation
+
+/// Controllo remoto lato dispositivo: chiama il Mac, resta collegato e si ricollega se la rete cade.
+@Observable
+@MainActor
+final class RemoteClient {
+    enum Failure: Equatable {
+        case unreachable, unauthorized, ended(EndReason)
+
+        /// Frammento della chiave di localizzazione `remote.error.<key>`.
+        var key: String {
+            switch self {
+            case .unreachable: "unreachable"
+            case .unauthorized: "unauthorized"
+            case .ended(let reason): "\(reason)"
+            }
+        }
+    }
+    enum State: Equatable { case idle, connecting, connected, failed(Failure) }
+
+    private(set) var state = State.idle
+    /// Ultimo Mac scelto: `state` si riferisce a lui.
+    private(set) var mac: PairedMac?
+
+    private static let retries = 5
+    private let player: StreamPlayer
+    private var task: Task<Void, Never>?
+
+    init(player: StreamPlayer) { self.player = player }
+
+    func connect(to mac: PairedMac) {
+        task?.cancel()
+        self.mac = mac
+        state = .connecting
+        task = Task { await run(mac) }
+    }
+
+    func disconnect() {
+        task?.cancel()
+        task = nil
+        state = .idle
+    }
+
+    /// Il primo tentativo fallito si mostra subito; dopo una sessione riuscita si riprova qualche volta.
+    private func run(_ mac: PairedMac) async {
+        var attemptsLeft = 1
+        var failure = Failure.unreachable
+        while attemptsLeft > 0, !Task.isCancelled {
+            attemptsLeft -= 1
+            do {
+                let link = try await Dialer.connect(to: mac.candidates, key: mac.key)
+                state = .connected
+                attemptsLeft = Self.retries
+                try await withTaskCancellationHandler {
+                    defer { link.cancel() }
+                    try await player.play(link, for: .control, playout: VideoSink.networkPlayout)
+                } onCancel: { link.cancel() }
+            } catch let ended as StreamPlayer.Ended {
+                failure = .ended(ended.reason)
+                break
+            } catch Dialer.Failure.unauthorized {
+                failure = .unauthorized
+                break
+            } catch { failure = .unreachable }
+            guard !Task.isCancelled, attemptsLeft > 0 else { break }
+            state = .connecting
+            try? await Task.sleep(for: .seconds(1))
+        }
+        if !Task.isCancelled { state = .failed(failure) }
+    }
+}

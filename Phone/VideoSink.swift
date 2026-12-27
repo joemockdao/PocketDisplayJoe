@@ -4,8 +4,8 @@ import CoreMedia
 /// Riceve frame compressi (AVCC) e li passa al renderer: la decodifica hardware la fa
 /// `AVSampleBufferDisplayLayer` da sola, senza VTDecompressionSession.
 final class VideoSink {
-    /// Margine di riproduzione sul Wi-Fi: assorbe il jitter della radio (cavo: nessun margine).
-    static let wifiPlayout = 0.05
+    /// Margine di riproduzione senza cavo: assorbe il jitter della radio (cavo: nessun margine).
+    static let networkPlayout = 0.05
 
     let layer = AVSampleBufferDisplayLayer()
     var onNeedKeyframe: (() -> Void)?
@@ -26,7 +26,7 @@ final class VideoSink {
     private static func hostTime() -> Double { CMClockGetTime(CMClockGetHostTimeClock()).seconds }
 
     init() {
-        layer.videoGravity = .resize   // stream e vista hanno lo stesso aspect ratio
+        layer.videoGravity = .resizeAspect
         var timebase: CMTimebase?
         CMTimebaseCreateWithSourceClock(allocator: nil, sourceClock: CMClockGetHostTimeClock(), timebaseOut: &timebase)
         if let timebase {

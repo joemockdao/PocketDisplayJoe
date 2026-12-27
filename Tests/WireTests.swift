@@ -13,10 +13,27 @@ import Testing
         let m = Message.hello(Hello(width: 2622, height: 1206, supportsHEVC: true, id: UUID(), name: "iPhone di Giò"))
         #expect(roundTrip(m) == m)
     }
-    @Test func pair() { let m = Message.pair(.random()); #expect(roundTrip(m) == m) }
+    @Test(arguments: [Purpose.extend, .control, .pair]) func helloPurpose(_ purpose: Purpose) {
+        let m = Message.hello(Hello(width: 1, height: 2, supportsHEVC: false, id: UUID(), name: "", purpose: purpose))
+        #expect(roundTrip(m) == m)
+    }
+    @Test func pair() {
+        let m = Message.pair(PairedMac(id: UUID(), name: "Mac di Giò", key: .random(), addresses: ["100.64.0.1", "mac.local"]))
+        #expect(roundTrip(m) == m)
+    }
+    @Test func input() {
+        for m in [Message.key(KeyPress(usage: 0xE3, isDown: true)), .text("perché 👨‍👩‍👧 €"), .ack(.max), .end(.replaced)] { #expect(roundTrip(m) == m) }
+    }
+    @Test func customAddressComesFirst() {
+        var mac = PairedMac(id: UUID(), name: "", key: .random(), addresses: ["a", "b"])
+        #expect(mac.candidates == ["a", "b"])
+        mac.customAddress = "b"
+        #expect(mac.candidates == ["b", "a"])
+    }
     @Test func pairingKeysAreRandomAndSized() {
         let a = PairingKey.random(), b = PairingKey.random()
         #expect(a != b)
+        #expect((0..<2000).allSatisfy { _ in PairingKey.random().isUsable })
         #expect(a.id.count == PairingKey.idSize && a.secret.count == PairingKey.secretSize)
     }
     @Test func vaultRoundTrip() {

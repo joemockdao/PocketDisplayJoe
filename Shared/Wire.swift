@@ -1,9 +1,11 @@
 import Foundation
 
-/// Protocollo Mac ⇄ iPhone. Frame: `[u32 lunghezza][u8 tipo][corpo]`, tutto big-endian.
+/// Protocollo Mac ⇄ dispositivo (iPhone o iPad). Frame: `[u32 lunghezza][u8 tipo][corpo]`, tutto big-endian.
 enum Wire {
-    /// Porta TCP su cui l'iPhone ascolta (raggiunta via usbmuxd).
+    /// Porta TCP su cui il dispositivo ascolta come secondo schermo (raggiunta via usbmuxd).
     static let port: UInt16 = 9000
+    /// Porta TCP su cui il Mac ascolta per il controllo remoto (solo TLS con chiave abbinata).
+    static let remotePort: UInt16 = 9001
     static let maxPayload = 16 << 20
 }
 
@@ -12,16 +14,24 @@ enum Codec: UInt8 {
     var label: String { self == .hevc ? "HEVC" : "H.264" }
 }
 
-/// iPhone → Mac: dimensioni dell'area visibile in pixel, capacità e identità del telefono.
+/// Che cosa chiede il dispositivo al Mac.
+enum Purpose: UInt8 {
+    case extend    // diventare un secondo schermo
+    case control   // vedere e usare lo schermo principale
+    case pair      // solo ricevere la chiave (via cavo)
+}
+
+/// Dispositivo → Mac: dimensioni dell'area visibile in pixel, capacità, identità e richiesta.
 struct Hello: Equatable {
     var width: Int
     var height: Int
     var supportsHEVC: Bool
     var id: UUID
     var name: String
+    var purpose = Purpose.extend
 }
 
-/// Mac → iPhone: formato dello stream che sta per partire.
+/// Mac → dispositivo: formato dello stream che sta per partire.
 struct StreamConfig: Equatable {
     var codec: Codec
     var width: Int
@@ -29,16 +39,25 @@ struct StreamConfig: Equatable {
     var fps: Int
 }
 
-/// iPhone → Mac: input puntatore. x/y normalizzati 0…1 (origine in alto a sinistra);
+/// Dispositivo → Mac: input puntatore. x/y normalizzati 0…1 (origine in alto a sinistra);
 /// dx/dy in punti, usati solo da `.scroll`.
 struct Touch: Equatable {
-    enum Phase: UInt8 { case began, moved, ended, scroll }
+    enum Phase: UInt8 { case began, moved, ended, scroll, hover, secondaryClick }
     var phase: Phase
     var x: Float
     var y: Float
     var dx: Float = 0
     var dy: Float = 0
 }
+
+/// Dispositivo → Mac: un tasto fisico, identificato dal codice USB HID (indipendente dal layout).
+struct KeyPress: Equatable {
+    var usage: UInt16
+    var isDown: Bool
+}
+
+/// Mac → dispositivo: perché il Mac chiude una sessione di controllo. Dopo questo messaggio non ci si ricollega da soli.
+enum EndReason: UInt8, CaseIterable { case stopped, replaced, permissions, failed }
 
 enum Message: Equatable {
     case hello(Hello)
@@ -47,11 +66,15 @@ enum Message: Equatable {
     case frame(Data, keyframe: Bool, time: UInt64)   // campioni AVCC (lunghezza a 4 byte); `time` = istante di cattura in µs
     case touch(Touch)
     case keyframeRequest
-    case pair(PairingKey)      // Mac → iPhone, solo via cavo: chiave per i collegamenti Wi-Fi
+    case pair(PairedMac)       // Mac → dispositivo, solo via cavo: chiave e indirizzi per i collegamenti senza cavo
+    case key(KeyPress)
+    case text(String)          // testo già composto (tastiera su schermo, dettatura, emoji)
+    case ack(UInt64)           // dispositivo → Mac: ricevuto il frame con questo `time`
+    case end(EndReason)
 }
 
 extension Message {
-    private enum Kind: UInt8 { case hello = 1, config, parameterSets, frame, touch, keyframeRequest, pair }
+    private enum Kind: UInt8 { case hello = 1, config, parameterSets, frame, touch, keyframeRequest, pair, key, text, ack, end }
 
     /// Frame completo pronto per il socket.
     func encoded() -> Data {
@@ -63,6 +86,7 @@ extension Message {
             body.put(UInt16(h.width)); body.put(UInt16(h.height)); body.put(UInt8(h.supportsHEVC ? 1 : 0))
             let name = Data(h.name.utf8.prefix(60))
             body.put(h.id.data); body.put(UInt8(name.count)); body.put(name)
+            body.put(h.purpose.rawValue)
         case .config(let c):
             kind = .config
             body.put(c.codec.rawValue); body.put(UInt16(c.width)); body.put(UInt16(c.height)); body.put(UInt8(c.fps))
@@ -78,9 +102,23 @@ extension Message {
             body.put(t.phase.rawValue); body.put(t.x); body.put(t.y); body.put(t.dx); body.put(t.dy)
         case .keyframeRequest:
             kind = .keyframeRequest
-        case .pair(let key):
+        case .pair(let mac):
             kind = .pair
-            body.put(key.id); body.put(key.secret)
+            body.put(mac.key.id); body.put(mac.key.secret); body.put(mac.id.data); body.put(mac.name)
+            body.put(UInt8(mac.addresses.count))
+            for address in mac.addresses { body.put(address) }
+        case .key(let k):
+            kind = .key
+            body.put(k.usage); body.put(UInt8(k.isDown ? 1 : 0))
+        case .text(let text):
+            kind = .text
+            body.put(text)
+        case .ack(let time):
+            kind = .ack
+            body.put(time)
+        case .end(let reason):
+            kind = .end
+            body.put(reason.rawValue)
         }
         var out = ByteWriter()
         out.put(UInt32(body.data.count + 1)); out.put(kind.rawValue); out.put(body.data)
@@ -94,9 +132,10 @@ extension Message {
         switch kind {
         case .hello:
             guard let w = r.get(UInt16.self), let h = r.get(UInt16.self), let hevc = r.get(UInt8.self),
-                  let id = r.bytes(16), let n = r.get(UInt8.self), let name = r.bytes(Int(n)) else { return nil }
+                  let id = r.bytes(16), let n = r.get(UInt8.self), let name = r.bytes(Int(n)),
+                  let purpose = r.get(UInt8.self).flatMap(Purpose.init(rawValue:)) else { return nil }
             self = .hello(Hello(width: Int(w), height: Int(h), supportsHEVC: hevc != 0,
-                                id: UUID(data: id), name: String(decoding: name, as: UTF8.self)))
+                                id: UUID(data: id), name: String(decoding: name, as: UTF8.self), purpose: purpose))
         case .config:
             guard let c = r.get(UInt8.self).flatMap(Codec.init(rawValue:)),
                   let w = r.get(UInt16.self), let h = r.get(UInt16.self), let fps = r.get(UInt8.self) else { return nil }
@@ -119,8 +158,26 @@ extension Message {
         case .keyframeRequest:
             self = .keyframeRequest
         case .pair:
-            guard let id = r.bytes(PairingKey.idSize), let secret = r.bytes(PairingKey.secretSize) else { return nil }
-            self = .pair(PairingKey(id: id, secret: secret))
+            guard let id = r.bytes(PairingKey.idSize), let secret = r.bytes(PairingKey.secretSize),
+                  let mac = r.bytes(16), let name = r.text(), let count = r.get(UInt8.self) else { return nil }
+            var addresses: [String] = []
+            for _ in 0..<count {
+                guard let address = r.text() else { return nil }
+                addresses.append(address)
+            }
+            self = .pair(PairedMac(id: UUID(data: mac), name: name, key: PairingKey(id: id, secret: secret), addresses: addresses))
+        case .key:
+            guard let usage = r.get(UInt16.self), let down = r.get(UInt8.self) else { return nil }
+            self = .key(KeyPress(usage: usage, isDown: down != 0))
+        case .text:
+            guard let text = r.text() else { return nil }
+            self = .text(text)
+        case .ack:
+            guard let time = r.get(UInt64.self) else { return nil }
+            self = .ack(time)
+        case .end:
+            guard let reason = r.get(UInt8.self).flatMap(EndReason.init(rawValue:)) else { return nil }
+            self = .end(reason)
         }
     }
 }

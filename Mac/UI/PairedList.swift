@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// iPhone abbinati (quelli che il Mac cerca anche sul Wi-Fi), con il pulsante per dimenticarli.
+/// Dispositivi abbinati (quelli che il Mac cerca sul Wi-Fi e che possono controllarlo), con il pulsante per dimenticarli.
 struct PairedList: View {
     let phones: [PairedPhone]
     let forget: (PairedPhone) -> Void
@@ -10,7 +10,7 @@ struct PairedList: View {
             Text("mac.paired.title").font(.caption.weight(.semibold)).foregroundStyle(.secondary).textCase(.uppercase)
             ForEach(phones) { phone in
                 HStack(spacing: 10) {
-                    Image(systemName: "iphone.gen3").foregroundStyle(Theme.accent)
+                    Image(systemName: "ipad.and.iphone").foregroundStyle(Theme.accent)
                     Text(verbatim: phone.name).font(.subheadline)
                     Text(verbatim: String(phone.id.uuidString.prefix(4))).font(.caption.monospaced()).foregroundStyle(.secondary)
                     Spacer()

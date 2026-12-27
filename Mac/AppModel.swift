@@ -1,17 +1,22 @@
 import Foundation
 import os
 
-/// Tiene una sessione attiva per ogni iPhone raggiungibile: via cavo (usbmuxd) o su Wi-Fi (Bonjour + TLS).
+/// Tiene una sessione attiva per ogni dispositivo raggiungibile come secondo schermo, via cavo (usbmuxd) o su
+/// Wi-Fi (Bonjour + TLS), e governa il controllo remoto (`RemoteHost`).
 /// Opzioni di test: `-tcpHost 127.0.0.1` (app iOS nel simulatore), `-wifiOnly YES` (ignora il cavo).
 @MainActor
 final class AppModel: ObservableObject {
     static let shared = AppModel()
     private static let log = Logger(subsystem: "it.joe.pocketdisplay.mac", category: "session")
 
-    /// Stato di ogni sessione (chiave: `usb-<id>`, `wifi-<uuid>`, `tcp`).
+    /// Stato di ogni sessione (chiave: `usb-<id>`, `wifi-<uuid>`, `tcp`, `remote`).
     @Published private(set) var states: [String: LinkState] = [:] { didSet { Self.log.info("stato: \(String(describing: self.shown), privacy: .public)") } }
-    @Published private(set) var missing = Permission.missing
-    @Published private(set) var paired = PairedPhones.all
+    @Published private(set) var missing = Permission.missing { didSet { Self.log.info("permessi mancanti: \(self.missing.map(\.name), privacy: .public)") } }
+    @Published private(set) var paired = PairedPhones.all { didSet { refreshRemote() } }
+    /// Controllo remoto: spento finché l'utente non lo attiva.
+    @Published var remoteEnabled = UserDefaults.standard.bool(forKey: "remoteEnabled") {
+        didSet { UserDefaults.standard.set(remoteEnabled, forKey: "remoteEnabled"); refreshRemote() }
+    }
 
     var state: LinkState { states.values.max { $0.priority < $1.priority } ?? .device }
     /// Stato da mostrare: i permessi mancanti hanno la precedenza su tutto.
@@ -22,10 +27,16 @@ final class AppModel: ObservableObject {
     /// Sessioni scollegate dall'utente: restano ferme finché non si preme "Ricollega" (o il telefono sparisce).
     private var held: Set<String> = []
     private var wireless: Task<Void, Never>?
+    private let remote = RemoteHost()
+    private static let remoteKey = "remote"
 
     func start() {
+        missing = Permission.missing
         missing.forEach { $0.request() }
         Task { while true { refreshPermissions(); try? await Task.sleep(for: .seconds(1.5)) } }
+
+        remote.onState = { [weak self] in self?.states[Self.remoteKey] = $0 }
+        refreshRemote()
 
         if let host = UserDefaults.standard.string(forKey: "tcpHost") {
             run("tcp", .cable) { try await self.tcp(host) }
@@ -42,9 +53,10 @@ final class AppModel: ObservableObject {
 
     var canDisconnect: Bool { states.values.contains { $0.isStreaming || $0 == .connecting } }
 
-    /// Scollega gli iPhone in uso: il display virtuale sparisce e il Mac non si riconnette da solo.
+    /// Scollega i dispositivi in uso: il display virtuale sparisce e il Mac non si riconnette da solo.
     func disconnect() {
-        for (key, state) in states where state.isStreaming || state == .connecting {
+        remote.endSession(.stopped)
+        for (key, state) in states where key != Self.remoteKey && state.isStreaming || state == .connecting {
             held.insert(key)
             states[key] = .disconnected
             links[key]?.cancel()
@@ -57,9 +69,10 @@ final class AppModel: ObservableObject {
         held.removeAll()
     }
 
-    /// Dimentica un iPhone: smette di collegarsi su Wi-Fi finché non viene riabbinato col cavo.
+    /// Dimentica un dispositivo: non si collega più, né controlla il Mac, finché non viene riabbinato col cavo.
     func forget(_ phone: PairedPhone) {
         PairedPhones.forget(phone.id)
+        remote.endSession(.stopped)
         paired = PairedPhones.all
         end("wifi-\(phone.id)")
         if paired.isEmpty { wireless?.cancel(); wireless = nil }
@@ -71,6 +84,13 @@ final class AppModel: ObservableObject {
     }
     #endif
 
+    // MARK: Controllo remoto
+
+    private func refreshRemote() {
+        if !remoteEnabled { remote.endSession(.stopped) }
+        remote.listen(keys: remoteEnabled ? paired.map(\.key).sorted { $0.id.lexicographicallyPrecedes($1.id) } : [])
+    }
+
     // MARK: Sessioni
 
     private func run(_ key: String, _ transport: Transport, connect: @escaping () async throws -> Link) {
@@ -80,7 +100,7 @@ final class AppModel: ObservableObject {
 
     private func end(_ key: String) {
         tasks.removeValue(forKey: key)?.cancel()
-        links.removeValue(forKey: key)
+        links.removeValue(forKey: key)?.cancel()
         held.remove(key)
         states.removeValue(forKey: key)
     }
@@ -91,13 +111,11 @@ final class AppModel: ObservableObject {
             if missing.isEmpty, !held.contains(key) {
                 do {
                     let link = try await connect()
+                    defer { link.cancel() }
                     links[key] = link
                     states[key] = .connecting
-                    try await StreamSession(link: link, transport: transport).run { info in
-                        Task { @MainActor in
-                            guard !self.held.contains(key) else { return }
-                            self.states[key] = .streaming(info); self.didStream(over: transport)
-                        }
+                    try await StreamSession(link: link, transport: transport).run { event in
+                        Task { @MainActor in self.handle(event, from: key) }
                     }
                 } catch {
                     links[key] = nil
@@ -114,11 +132,14 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// Dopo una sessione via cavo l'iPhone è abbinato: da qui in poi lo si cerca anche sul Wi-Fi.
-    private func didStream(over transport: Transport) {
-        guard transport == .cable else { return }
-        paired = PairedPhones.all
-        watchWireless()
+    private func handle(_ event: StreamSession.Event, from key: String) {
+        switch event {
+        case .paired:   // da qui in poi il dispositivo si cerca anche sul Wi-Fi
+            paired = PairedPhones.all
+            watchWireless()
+        case .streaming(let info):
+            if links[key] != nil, !held.contains(key) { states[key] = .streaming(info) }
+        }
     }
 
     // MARK: Cavo
@@ -143,7 +164,7 @@ final class AppModel: ObservableObject {
 
     // MARK: Wi-Fi
 
-    /// Cerca sulla rete gli iPhone abbinati. Parte solo se ce n'è almeno uno (così il permesso
+    /// Cerca sulla rete i dispositivi abbinati. Parte solo se ce n'è almeno uno (così il permesso
     /// "Rete locale" non viene chiesto a chi usa solo il cavo).
     private func watchWireless() {
         guard wireless == nil, !paired.isEmpty else { return }

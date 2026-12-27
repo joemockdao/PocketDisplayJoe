@@ -9,12 +9,12 @@ final class Link {
 
     private let connection: NWConnection
     private let queue = DispatchQueue(label: "pocketdisplay.link", qos: .userInteractive)
-    private let pending = OSAllocatedUnfairLock(initialState: (count: 0, bytes: 0))
+    private let pending = OSAllocatedUnfairLock(initialState: 0)
 
     init(_ connection: NWConnection) { self.connection = connection }
 
-    convenience init(host: String, port: UInt16) {
-        self.init(NWConnection(host: NWEndpoint.Host(host), port: NWEndpoint.Port(rawValue: port)!, using: Self.tcp()))
+    convenience init(host: String, port: UInt16, using parameters: NWParameters = Link.tcp()) {
+        self.init(NWConnection(host: NWEndpoint.Host(host), port: NWEndpoint.Port(rawValue: port)!, using: parameters))
     }
 
     convenience init(unixPath: String) {
@@ -49,11 +49,17 @@ final class Link {
         return params
     }
 
-    /// Più di qualche invio in coda: chi produce video deve saltare i frame *prima* di codificarli.
-    var isCongested: Bool { pending.withLock { $0.count >= 3 } }
-    var pendingBytes: Int { pending.withLock { $0.bytes } }
+    var remoteEndpoint: NWEndpoint { connection.currentPath?.remoteEndpoint ?? connection.endpoint }
 
+    /// Più di qualche invio in coda: chi produce video deve saltare i frame *prima* di codificarli.
+    var isCongested: Bool { pending.withLock { $0 >= 3 } }
+
+    /// Apre la connessione; se il task viene annullato la chiude.
     func start() async throws {
+        try await withTaskCancellationHandler { try await open() } onCancel: { [connection] in connection.cancel() }
+    }
+
+    private func open() async throws {
         try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
             let finished = OSAllocatedUnfairLock(initialState: false)
             @Sendable func finish(_ result: Result<Void, Error>) {
@@ -89,9 +95,9 @@ final class Link {
     }
 
     func sendRaw(_ data: Data) {
-        pending.withLock { $0.count += 1; $0.bytes += data.count }
-        connection.send(content: data, completion: .contentProcessed { [pending, connection, size = data.count] error in
-            pending.withLock { $0.count -= 1; $0.bytes -= size }
+        pending.withLock { $0 += 1 }
+        connection.send(content: data, completion: .contentProcessed { [pending, connection] error in
+            pending.withLock { $0 -= 1 }
             if error != nil { connection.cancel() }
         })
     }
@@ -99,6 +105,14 @@ final class Link {
     // MARK: Messaggi
 
     func send(_ message: Message) { sendRaw(message.encoded()) }
+
+    /// Ultimo messaggio: chiude solo dopo averlo consegnato alla rete.
+    func finish(with message: Message) {
+        connection.send(content: message.encoded(), contentContext: .finalMessage, isComplete: true,
+                        completion: .contentProcessed { [connection, queue] _ in
+            queue.asyncAfter(deadline: .now() + 0.3) { connection.cancel() }
+        })
+    }
 
     func receive() async throws -> Message {
         var header = ByteReader(try await readExactly(4))

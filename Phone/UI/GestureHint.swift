@@ -7,6 +7,8 @@ struct GestureHint: View {
             item("cursorarrow.click", "gesture.one")
             Divider().frame(height: 26)
             item("arrow.up.arrow.down", "gesture.two")
+            Divider().frame(height: 26)
+            item("contextualmenu.and.cursorarrow", "gesture.tap")
         }
         .padding(.horizontal, 20).padding(.vertical, 12)
         .background(.ultraThinMaterial, in: Capsule())
