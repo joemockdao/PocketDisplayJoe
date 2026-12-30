@@ -1,7 +1,7 @@
 import Foundation
 import os
 
-/// Tiene una sessione attiva per ogni dispositivo raggiungibile come secondo schermo, via cavo (usbmuxd) o su
+/// Tiene una sessione attiva per ogni dispositivo raggiungibile come secondo schermo, via cavo (usbmuxd, adb) o su
 /// Wi-Fi (Bonjour + TLS), e governa il controllo remoto (`RemoteHost`).
 /// Opzioni di test: `-tcpHost 127.0.0.1` (app iOS nel simulatore), `-wifiOnly YES` (ignora il cavo).
 @MainActor
@@ -9,7 +9,7 @@ final class AppModel: ObservableObject {
     static let shared = AppModel()
     private static let log = Logger(subsystem: "it.joe.pocketdisplay.mac", category: "session")
 
-    /// Stato di ogni sessione (chiave: `usb-<id>`, `wifi-<uuid>`, `tcp`, `remote`).
+    /// Stato di ogni sessione (chiave: `usb-<id>`, `adb-<seriale>`, `wifi-<uuid>`, `tcp`, `remote`).
     @Published private(set) var states: [String: LinkState] = [:] { didSet { Self.log.info("stato: \(String(describing: self.shown), privacy: .public)") } }
     @Published private(set) var missing = Permission.missing { didSet { Self.log.info("permessi mancanti: \(self.missing.map(\.name), privacy: .public)") } }
     @Published private(set) var paired = PairedPhones.all { didSet { refreshRemote() } }
@@ -42,7 +42,7 @@ final class AppModel: ObservableObject {
             run("tcp", .cable) { try await self.tcp(host) }
             return
         }
-        if !UserDefaults.standard.bool(forKey: "wifiOnly") { Task { await watchCable() } }   // -wifiOnly: prova il Wi-Fi anche col cavo inserito
+        if !UserDefaults.standard.bool(forKey: "wifiOnly") { Task { await watchCable() }; Task { await watchAndroid() } }   // -wifiOnly: prova il Wi-Fi anche col cavo inserito
         watchWireless()
         #if DEBUG
         if UserDefaults.standard.bool(forKey: "selfTest") {   // prova: scollega dopo 20 s, ricollega dopo altri 12
@@ -154,6 +154,17 @@ final class AppModel: ObservableObject {
                 }
             }
         } catch { states["usbmux"] = .failed }
+    }
+
+    /// Dispositivi Android: stesso cavo, ma attraverso adb.
+    private func watchAndroid() async {
+        for await serials in Adb.devices() {
+            let visible = Set(serials.map { "adb-\($0)" })
+            for key in tasks.keys where key.hasPrefix("adb-") && !visible.contains(key) { end(key) }
+            for serial in serials where tasks["adb-\(serial)"] == nil {
+                run("adb-\(serial)", .cable) { try await Adb.connect(to: serial, port: Wire.port) }
+            }
+        }
     }
 
     private func tcp(_ host: String) async throws -> Link {
