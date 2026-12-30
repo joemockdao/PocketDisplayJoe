@@ -106,6 +106,8 @@ Open PocketDisplayJoe on both the Mac and the device, and connect them with a da
 
 Pair each device you want to use. The Mac panel lists them, and **Forget** removes one.
 
+**Android devices:** the Mac app also works with the Android version of PocketDisplayJoe, a separate project. Its cable goes through `adb`, so turn on *USB debugging* on the device and keep adb running on the Mac (`adb start-server`, or open Android Studio).
+
 ### 🖥️ Second display
 
 1. On the device choose **Second display**.
@@ -156,7 +158,7 @@ CGVirtualDisplay ─▶ ScreenCaptureKit ─▶ VideoToolbox ──▶ AVSampleB
         └──── mouse events (CGEvent) ◀──────┴──────────────────────── touches
 ```
 
-- **Transport:** the iPhone listens, the Mac connects. Over USB the Mac talks to `usbmuxd` (the same service Xcode uses) which forwards to a loopback-only port on the iPhone. Over Wi-Fi the iPhone advertises `_pocketdisplay._tcp` and accepts only TLS 1.2 connections authenticated with the pre-shared key.
+- **Transport:** the iPhone listens, the Mac connects. Over USB the Mac talks to `usbmuxd` (the same service Xcode uses) which forwards to a loopback-only port on the iPhone. For Android devices the local `adb` server does the same job. Over Wi-Fi the iPhone advertises `_pocketdisplay._tcp` and accepts only TLS 1.2 connections authenticated with the pre-shared key.
 - **Remote control:** the direction is reversed: the Mac listens on TCP port 9001 (IPv4) only while the switch is on and at least one device is paired, and accepts only TLS connections authenticated with a paired key. It streams the main display, or a virtual one sized to the device and mirrored by the Mac's monitors, and is the only mode that accepts keyboard input.
 - **Adaptive bitrate:** the device acknowledges every frame; when acknowledgements lag, the Mac skips frames and lowers the bitrate, then raises it again.
 - **Sharp when still:** when the picture stops changing, the last frame is re-encoded a few times so that text becomes sharp again.
@@ -170,7 +172,7 @@ CGVirtualDisplay ─▶ ScreenCaptureKit ─▶ VideoToolbox ──▶ AVSampleB
 | Path | Contents |
 |---|---|
 | `Shared/` | Wire protocol, `Link` (network framing, TLS-PSK), pairing/Keychain, shared SwiftUI components, localization catalog |
-| `Mac/` | Virtual display, capture, encoder, usbmuxd client, Bonjour, input injection, menu bar UI |
+| `Mac/` | Virtual display, capture, encoder, usbmuxd and adb clients, Bonjour, input injection, menu bar UI |
 | `Phone/` | iPhone and iPad app: second-display listeners, remote-control client, video player, touch and keyboard, UI |
 | `Tests/` | Swift Testing: protocol, pairing, TLS dialing, bitrate, keyboard, localization completeness |
 | `UITests/` | XCUITest on iPhone/iPad simulators, against a fake Mac |
